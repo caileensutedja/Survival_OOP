@@ -1,0 +1,68 @@
+package game.grounds.trees;
+
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.Ground;
+import edu.monash.fit2099.engine.positions.Location;
+
+import java.util.List;
+
+import static game.spawners.Spawnable.random;
+
+/**
+ * Abstract Class to be able to create the Inheritree
+ * Created by:
+ * @author kylepatocs
+ */
+public abstract class Inheritree extends Ground{
+
+    protected int age = 0;
+    protected Item dropableItem;
+
+    /**
+     * Constructor.
+     *
+     * @param displayChar character to display for this type of terrain
+     * @param dropableItem the Item that the tree is able to drop onto the ground
+     */
+    public Inheritree(char displayChar, Item dropableItem) {
+        super(displayChar);
+        this.dropableItem = dropableItem;
+    }
+
+    /**
+     * The status of the tree at every game turn
+     * @param location The location of the Ground
+     */
+    @Override
+    public void tick(Location location) {
+        super.tick(location);
+        age = age + 1;
+    }
+
+    /**
+     * Spawns items in surrounding squares
+     * @param location the location of the inheritree
+     * @param spawnOdds the odds of an item being able to be spawned around the tree
+     * @param item the item that is being spawned
+     */
+    public void spawnSurroundingItems(Location location, int spawnOdds, Item item) {
+        List<Exit> exits = location.getExits();
+        if (random.nextInt(0,100) <= spawnOdds) {
+            int randomExit = random.nextInt(0, exits.size() - 1);
+            Location spawnSquare = exits.get(randomExit).getDestination();
+            if (spawnSquare != null) {
+                spawnSquare.addItem(item);
+            }
+        }
+    }
+
+    /**
+     * Gets the int age of the tree
+     * @return int age of tree
+     */
+    public int getAge() {
+        return age;
+    }
+
+}

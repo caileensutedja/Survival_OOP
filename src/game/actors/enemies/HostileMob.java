@@ -1,4 +1,4 @@
-package game;
+package game.actors.enemies;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
@@ -6,17 +6,46 @@ import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.weapons.Weapon;
+import edu.monash.fit2099.engine.weapons.WeaponItem;
+import game.actions.AttackAction;
+import game.actors.Status;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class HuntsmanSpider extends Actor {
-    private Map<Integer, Behaviour> behaviours = new HashMap<>();
+/**
+ * Abstract class of the HostileMob
+ * Created By:
+ * @author FIT2099 Team
+ * Modified By:
+ * @author kylepatocs
+ *
+ */
+public abstract class HostileMob extends Actor {
 
-    public HuntsmanSpider() {
-        super("Huntsman Spider", '8', 1);
-        this.behaviours.put(999, new WanderBehaviour());
+    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
+    protected String mobName;
+    protected char mobDisplayChar;
+    protected int mobHitPoints;
+    protected int mobBaseDamage;
+    protected String mobAttackVerb;
+    protected int mobHitRate;
+
+    /**
+     * The constructor of the Actor class.
+     *
+     * @param name        the name of the Actor
+     * @param displayChar the character that will represent the Actor in the display
+     * @param hitPoints   the Actor's starting hit points
+     */
+    public HostileMob(String name, char displayChar, int hitPoints) {
+        super(name, displayChar, hitPoints);
+        this.mobName = name;
+        this.mobDisplayChar = displayChar;
+        this.mobHitPoints = hitPoints;
     }
 
     /**
@@ -39,20 +68,24 @@ public class HuntsmanSpider extends Actor {
     }
 
     /**
-     * The huntsman spider can be attacked by any actor that has the HOSTILE_TO_ENEMY capability
+     * The hostile mob can be attacked by any actor that has the HOSTILE_TO_ENEMY capability
      *
      * @param otherActor the Actor that might be performing attack
      * @param direction  String representing the direction of the other Actor
      * @param map        current GameMap
-     * @return
+     * @return action which allows actor to attack other actor
      */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = new ActionList();
         if(otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
             actions.add(new AttackAction(this, direction));
+            for (Item item : otherActor.getItemInventory()) {
+                if (item.hasCapability(Status.ATTACK_ENEMY)) {
+                    actions.add(new AttackAction(this, direction, (Weapon) item));
+                }
+            }
         }
         return actions;
     }
-
 }

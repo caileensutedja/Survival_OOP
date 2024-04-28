@@ -1,4 +1,4 @@
-package game;
+package game.behaviours;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -14,11 +14,13 @@ import edu.monash.fit2099.engine.actors.Behaviour;
  * Created by:
  * @author Riordan D. Alfredo
  * Modified by:
+ * @author kylepatocs
  *
  */
 public class WanderBehaviour implements Behaviour {
 
     private final Random random = new Random();
+    private final char unaccessableFlooring = '_';
 
     /**
      * Returns a MoveAction to wander to a random location, if possible.
@@ -31,10 +33,9 @@ public class WanderBehaviour implements Behaviour {
     @Override
     public Action getAction(Actor actor, GameMap map) {
         ArrayList<Action> actions = new ArrayList<>();
-
         for (Exit exit : map.locationOf(actor).getExits()) {
             Location destination = exit.getDestination();
-            if (destination.canActorEnter(actor)) {
+            if (destination.canActorEnter(actor) && destination.getGround().getDisplayChar() != unaccessableFlooring) {
                 actions.add(exit.getDestination().getMoveAction(actor, "around", exit.getHotKey()));
             }
         }
