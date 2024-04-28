@@ -1,7 +1,7 @@
 package game.actors.enemies;
 
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
-import game.behaviours.AttackPlayerBehaviour;
+import game.behaviours.AttackBehaviour;
 import game.behaviours.WanderBehaviour;
 
 /**
@@ -19,7 +19,7 @@ public class HuntsmanSpider extends HostileMob {
      */
     public HuntsmanSpider() {
         super("Huntsman Spider", '8', 1);
-        this.behaviours.put(1, new AttackPlayerBehaviour());
+        this.behaviours.put(1, new AttackBehaviour());
         this.behaviours.put(999, new WanderBehaviour());
         this.mobBaseDamage = 1;
         this.mobAttackVerb = "attacks";

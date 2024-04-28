@@ -11,7 +11,7 @@ import game.actors.Status;
 /**
  * Class for non player character to be able to attack the player
  */
-public class AttackPlayerBehaviour implements Behaviour {
+public class AttackBehaviour implements Behaviour {
     /**
      * Creates an attack player action based on the location.
      * @param actor the Actor acting
