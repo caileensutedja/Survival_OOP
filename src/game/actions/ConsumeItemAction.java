@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.actors.Status;
 
 /**
  * Action for actor to consume Item
@@ -60,6 +61,9 @@ public class ConsumeItemAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
+        if(actor.hasCapability(Status.POTENTIALLY_EXPIRED)) {
+            return target + " consumes " + consumable;
+        }
         return target + " consumes " + consumable + " for " + regenerationAmount + " HP";
     }
 }

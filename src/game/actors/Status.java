@@ -10,5 +10,6 @@ package game.actors;
  */
 
 public enum Status {
-    HOSTILE_TO_ENEMY, ATTACK_ENEMY
+    HOSTILE_TO_ENEMY, ATTACK_ENEMY,
+    POTENTIALLY_EXPIRED
 }

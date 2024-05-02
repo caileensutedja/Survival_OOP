@@ -3,6 +3,7 @@ package game.items.foods;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import game.actors.Status;
 
 import static game.spawners.Spawnable.random;
 
@@ -12,6 +13,7 @@ public class JarOfPickles extends Food{
 
     public JarOfPickles() {
         super("Jar of Pickles", 'n', true, 1);
+        this.addCapability(Status.POTENTIALLY_EXPIRED);
     }
 
     @Override
