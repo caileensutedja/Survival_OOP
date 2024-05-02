@@ -11,6 +11,7 @@ import edu.monash.fit2099.engine.positions.World;
 import game.actors.enemies.HuntsmanSpider;
 import game.actors.Player;
 import game.grounds.*;
+import game.items.foods.JarOfPickles;
 import game.items.scraps.LargeBolt;
 import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
@@ -80,6 +81,9 @@ public class Application {
 
         Item metalpipe = new MetalPipe();
         gameMap.at(16,10).addItem(metalpipe);
+
+        Item jarOfPickles = new JarOfPickles();
+        gameMap.at(7,8).addItem(jarOfPickles);
 
 
         world.run();

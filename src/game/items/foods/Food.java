@@ -11,7 +11,7 @@ import edu.monash.fit2099.engine.items.Item;
  * Created By:
  * @author kylepatocs
  */
-public abstract class Fruit extends Item implements Consumable {
+public abstract class Food extends Item implements Consumable {
     protected String name;
     protected char dispayChar;
     protected boolean portable;
@@ -23,7 +23,7 @@ public abstract class Fruit extends Item implements Consumable {
      * @param displayChar the character to use to represent this item if it is on the ground
      * @param portable true if and only if the Item can be picked up
      */
-    public Fruit(String name, char displayChar, boolean portable, int healthRestore) {
+    public Food(String name, char displayChar, boolean portable, int healthRestore) {
         super(name, displayChar, portable);
         this.name = name;
         this.dispayChar = displayChar;
