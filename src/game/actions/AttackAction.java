@@ -88,16 +88,6 @@ public class AttackAction extends Action {
         target.hurt(damage);
         if (!target.isConscious()) {
             result += "\n" + target.unconscious(actor, map);
-            if (target instanceof Player) {
-                for (String line : FancyMessage.YOU_ARE_FIRED.split("\n")) {
-                    new Display().println(line);
-                    try {
-                        Thread.sleep(200);
-                    } catch (Exception exception) {
-                        exception.printStackTrace();
-                    }
-                }
-            }
         }
 
         return result;

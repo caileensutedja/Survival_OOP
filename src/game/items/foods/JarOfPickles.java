@@ -9,13 +9,7 @@ import static game.spawners.Spawnable.random;
 public class JarOfPickles extends Food{
 
     private static int CHANCE = 50;
-    /***
-     * Constructor
-     * @param name the name of this Item
-     * @param displayChar the character to use to represent this item if it is on the ground
-     * @param portable true if and only if the Item can be picked up
-     * @param healthRestore
-     */
+
     public JarOfPickles() {
         super("Jar of Pickles", 'n', true, 1);
     }

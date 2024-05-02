@@ -84,8 +84,18 @@ public class Application {
 
         Item jarOfPickles = new JarOfPickles();
         gameMap.at(7,8).addItem(jarOfPickles);
+        gameMap.at(8,8).addItem(jarOfPickles);
 
 
         world.run();
+
+        for (String line : FancyMessage.YOU_ARE_FIRED.split("\n")) {
+            new Display().println(line);
+            try {
+                Thread.sleep(200);
+            } catch (Exception exception) {
+                exception.printStackTrace();
+            }
+        }
     }
 }
