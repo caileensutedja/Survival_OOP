@@ -92,6 +92,7 @@ public class Application {
         gameMap.at(14,6).setGround(computerTerminal);
         player.addBalance(1000);
 
+
         world.run();
     }
 }
