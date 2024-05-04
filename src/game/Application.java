@@ -81,6 +81,16 @@ public class Application {
         Item metalpipe = new MetalPipe();
         gameMap.at(16,10).addItem(metalpipe);
 
+        //Req4
+        ComputerTerminal computerTerminal = new ComputerTerminal();
+        PrintableConsume energyDrink = new EnergyDrink();
+        PrintableWeaponItem dragonSlayerSword = new DragonSlayerSword();
+        PrintableUselessItem toiletPaperRoll = new ToiletPaperRoll();
+        computerTerminal.addPrintableConsume(energyDrink);
+        computerTerminal.addPrintableWeaponItems(dragonSlayerSword);
+        computerTerminal.addPrintableUselessItems(toiletPaperRoll);
+        gameMap.at(14,6).setGround(computerTerminal);
+        player.addBalance(1000);
 
         world.run();
     }
