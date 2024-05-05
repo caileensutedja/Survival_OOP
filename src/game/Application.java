@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.enemies.HuntsmanSpider;
 import game.actors.Player;
@@ -15,7 +16,9 @@ import game.items.scraps.LargeBolt;
 import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
 import game.grounds.trees.InheritreeSapling;
+import game.spawners.AlienBugSpawner;
 import game.spawners.HuntsmanSpiderSpawner;
+import game.spawners.SuspiciousAstronautSpawner;
 
 /**
  * The main class to start the game.
@@ -34,21 +37,21 @@ public class Application {
                 new Wall(), new Floor(), new Puddle());
 
         List<String> map = Arrays.asList(
-                        "...~~~~.........~~~...........",
-                        "...~~~~.......................",
-                        "...~~~........................",
-                        "..............................",
-                        ".............#####............",
-                        ".............#___#...........~",
-                        ".............#___#..........~~",
-                        ".............##_##.........~~~",
-                        ".................~~........~~~",
-                        "................~~~~.......~~~",
-                        ".............~~~~~~~........~~",
-                        "......~.....~~~~~~~~.........~",
-                        ".....~~~...~~~~~~~~~..........",
-                        ".....~~~~~~~~~~~~~~~~........~",
-                        ".....~~~~~~~~~~~~~~~~~~~....~~");
+                "...~~~~.........~~~...........",
+                "...~~~~.......................",
+                "...~~~........................",
+                "..............................",
+                ".............#####............",
+                ".............#___#...........~",
+                ".............#___#..........~~",
+                ".............##_##.........~~~",
+                ".................~~........~~~",
+                "................~~~~.......~~~",
+                ".............~~~~~~~........~~",
+                "......~.....~~~~~~~~.........~",
+                ".....~~~...~~~~~~~~~..........",
+                ".....~~~~~~~~~~~~~~~~........~",
+                ".....~~~~~~~~~~~~~~~~~~~....~~");
 
         GameMap gameMap = new GameMap(groundFactory, map);
         world.addGameMap(gameMap);
@@ -81,7 +84,11 @@ public class Application {
         Item metalpipe = new MetalPipe();
         gameMap.at(16,10).addItem(metalpipe);
 
+        gameMap.at(10, 10).setGround(new Crater(new AlienBugSpawner()));
+        gameMap.at(16,14). setGround(new Crater(new SuspiciousAstronautSpawner()));
+
 
         world.run();
     }
 }
+
