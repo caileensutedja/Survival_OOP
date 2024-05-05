@@ -15,6 +15,7 @@ import game.items.scraps.LargeBolt;
 import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
 import game.grounds.trees.InheritreeSapling;
+import game.spawners.AlienBugSpawner;
 import game.spawners.HuntsmanSpiderSpawner;
 
 /**
@@ -80,6 +81,8 @@ public class Application {
 
         Item metalpipe = new MetalPipe();
         gameMap.at(16,10).addItem(metalpipe);
+
+        gameMap.at(10, 10).setGround(new Crater(new AlienBugSpawner()));
 
 
         world.run();
