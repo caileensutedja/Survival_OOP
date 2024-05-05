@@ -16,6 +16,7 @@ import game.items.scraps.LargeBolt;
 import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
 import game.grounds.trees.InheritreeSapling;
+import game.items.scraps.PotOfGold;
 import game.spawners.HuntsmanSpiderSpawner;
 
 /**
@@ -85,6 +86,10 @@ public class Application {
         Item jarOfPickles = new JarOfPickles();
         gameMap.at(7,8).addItem(jarOfPickles);
         gameMap.at(8,8).addItem(jarOfPickles);
+
+        Item potOfGold = new PotOfGold();
+        gameMap.at(6,8).addItem(potOfGold);
+        gameMap.at(8,7).addItem(potOfGold);
 
 
         world.run();
