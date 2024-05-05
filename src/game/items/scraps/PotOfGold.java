@@ -14,7 +14,7 @@ public class PotOfGold extends Scrap{
     @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actions = new ActionList();
-        actions.add(new AddCreditAction(this, CREDIT));
+        actions.add(new AddCreditAction(this, CREDIT, "takes out", "gold"));
         return actions;
     }
 }
