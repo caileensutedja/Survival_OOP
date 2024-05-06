@@ -4,7 +4,13 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.actors.enemies.AlienBug;
 
 import java.util.Random;
-
+/**
+ * Alien Bug Spawner
+ * Determines where and if an Alien Bug will spawn
+ *
+ * Created by:
+ * @author CallistaCleine
+ */
 public class AlienBugSpawner implements Spawnable
 {
     private int spawnOdds = 10;

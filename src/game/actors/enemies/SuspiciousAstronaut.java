@@ -1,5 +1,14 @@
 package game.actors.enemies;
 
+/**
+ * Hostile Mob "the Suspicious Astronaut" class
+ *
+ * Created by:
+ * @author kylepatocs
+ *
+ * Modified by:
+ * @author
+ */
 public class SuspiciousAstronaut extends HostileMob{
     /**
      * The constructor of the Actor class.
@@ -12,6 +21,9 @@ public class SuspiciousAstronaut extends HostileMob{
         super(name, displayChar, hitPoints);
     }
 
+    /**
+     * Default Constructor
+     */
     public SuspiciousAstronaut() {
         super("Suspicious Astronaut", 'ඞ', 99);
 
