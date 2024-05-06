@@ -8,7 +8,6 @@ import java.util.Random;
 public class AlienBugSpawner implements Spawnable
 {
     private int spawnOdds = 10;
-    private Random random = new Random();
 
     /**
      * Modifiable Constructor.
