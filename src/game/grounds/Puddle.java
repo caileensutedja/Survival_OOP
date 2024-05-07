@@ -27,3 +27,4 @@ public class Puddle extends Ground implements Consumable {
         return new ConsumeItemAction(actor, item, 1);
     }
 }
+
