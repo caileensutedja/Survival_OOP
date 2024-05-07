@@ -13,7 +13,7 @@ import edu.monash.fit2099.engine.items.Item;
  */
 public abstract class Food extends Item implements Consumable {
     protected String name;
-    protected char dispayChar;
+    protected char displayChar;
     protected boolean portable;
     protected int healthRestore;
 
@@ -26,7 +26,7 @@ public abstract class Food extends Item implements Consumable {
     public Food(String name, char displayChar, boolean portable, int healthRestore) {
         super(name, displayChar, portable);
         this.name = name;
-        this.dispayChar = displayChar;
+        this.displayChar = displayChar;
         this.portable = portable;
         this.healthRestore = healthRestore;
     }
