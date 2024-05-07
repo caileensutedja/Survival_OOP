@@ -13,5 +13,9 @@ import java.util.List;
 public class PickupBehaviour implements Behaviour
 {
 
+    @Override
+    public Action getAction(Actor actor, GameMap map)
+    {
 
+    }
 }
