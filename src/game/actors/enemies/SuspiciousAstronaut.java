@@ -4,8 +4,14 @@ import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.behaviours.AttackPlayerBehaviour;
 import game.behaviours.WanderBehaviour;
 
+/**
+ * A class that represents a Suspicious Astronaut
+ */
 public class SuspiciousAstronaut extends HostileMob
 {
+    /**
+     * Default constructor which creates a Suspicious Astronaut with predefined attributes.
+     */
     public SuspiciousAstronaut()
     {
         super("Suspicious Astronaut", 'ඞ', 99);
@@ -19,11 +25,16 @@ public class SuspiciousAstronaut extends HostileMob
     }
 
     /**
-     * The constructor of the Actor class.
+     * Constructs a Suspicious Astronaut with customizable attributes.
+     * This constructor allows for specifying the name, display character, initial hit points, base damage,
+     * attack verb, and hit rate, providing flexibility in how the astronaut is initialized.
      *
-     * @param name        the name of the Actor
-     * @param displayChar the character that will represent the Actor in the display
-     * @param hitPoints   the Actor's starting hit points
+     * @param name        the name of the Astronaut
+     * @param displayChar the character that will represent the Astronaut in the display
+     * @param hitPoints   the Astronaut's starting hit points
+     * @param mobBaseDamage the base damage the Astronaut can inflict
+     * @param mobAttackVerb the verb used to describe the Astronaut's attacks
+     * @param mobHitRate the hit rate of the Astronaut's attacks
      */
     public SuspiciousAstronaut(String name, char displayChar, int hitPoints, int mobBaseDamage, String mobAttackVerb, int mobHitRate)
     {
