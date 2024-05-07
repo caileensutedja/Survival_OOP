@@ -11,18 +11,37 @@ import game.behaviours.WanderBehaviour;
 
 public class AlienBug extends HostileMob
 {
-    public AlienBug(String name, char displayChar, int hitPoints)
-    {
+    public AlienBug(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
     }
 
-    public AlienBug(Player player)
-    {
+    public AlienBug(Player player) {
         super("Alien Bug", 'a', 2);
         this.behaviours.put(999, new WanderBehaviour());
         this.behaviours.put(2, new FollowBehaviour(player));
         this.behaviours.put(1, new PickupBehaviour());
     }
+
+
+    @Override
+    public String unconscious(Actor actor, GameMap map)
+    {
+        Location location = map.locationOf(this);
+        for (Item item : this.getItemInventory())
+        {
+            location.addItem(item);
+        }
+        return super.unconscious(map);
+    }
+
+    @Override
+    public String unconscious(GameMap map)
+    {
+        Location location = map.locationOf(this);
+        for (Item item : this.getItemInventory())
+        {
+            location.addItem(item);
+        }
+        return super.unconscious(map);
+    }
 }
-
-
