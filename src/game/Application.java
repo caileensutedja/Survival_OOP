@@ -78,13 +78,16 @@ public class Application {
         Item sheet = new MetalSheet();
         gameMap.at(8,9).addItem(sheet);
 
+
+
         gameMap.at(3,4).setGround(new InheritreeSapling());
         gameMap.at(24,12).setGround(new Crater(new HuntsmanSpiderSpawner()));
 
         Item metalpipe = new MetalPipe();
         gameMap.at(16,10).addItem(metalpipe);
 
-        gameMap.at(10, 10).setGround(new Crater(new AlienBugSpawner()));
+
+        gameMap.at(10, 10).setGround(new Crater(new AlienBugSpawner(player)));
         gameMap.at(16,14). setGround(new Crater(new SuspiciousAstronautSpawner()));
 
 
