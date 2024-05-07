@@ -11,6 +11,9 @@ public class SuspiciousAstronaut extends HostileMob
         super("Suspicious Astronaut", 'ඞ', 99);
         this.behaviours.put(1, new AttackPlayerBehaviour());
         this.behaviours.put(999, new WanderBehaviour());
+        this.mobBaseDamage = 99;
+        this.mobAttackVerb = "bonk!";
+        this.mobHitRate = 100;
 
 
     }
@@ -22,10 +25,12 @@ public class SuspiciousAstronaut extends HostileMob
      * @param displayChar the character that will represent the Actor in the display
      * @param hitPoints   the Actor's starting hit points
      */
-    public SuspiciousAstronaut(String name, char displayChar, int hitPoints)
+    public SuspiciousAstronaut(String name, char displayChar, int hitPoints, int mobBaseDamage, String mobAttackVerb, int mobHitRate)
     {
         super(name, displayChar, hitPoints);
-
+        this.mobBaseDamage = mobBaseDamage;
+        this.mobAttackVerb = mobAttackVerb;
+        this.mobHitRate = mobHitRate;
     }
 
 
