@@ -1,19 +1,22 @@
 package game.actors.enemies;
 
-import edu.monash.fit2099.demo.mars.behaviours.FollowBehaviour;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actors.Player;
+import game.behaviours.FollowBehaviour;
 import game.behaviours.PickupBehaviour;
 import game.behaviours.WanderBehaviour;
+
+import java.util.Random;
 
 /**
  * Represents an Alien Bug
  */
 public class AlienBug extends HostileMob
 {
+    static Random random = new Random();
     /**
      * Constructor to create an Alien Bug with specified name, display character, and hit points.
      *
@@ -21,6 +24,7 @@ public class AlienBug extends HostileMob
      * @param displayChar the character that represents the Alien Bug on the game map
      * @param hitPoints the initial hit points of the Alien Bug
      */
+
     public AlienBug(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
     }
@@ -32,9 +36,9 @@ public class AlienBug extends HostileMob
      * @param player the Player that the Alien Bug will follow
      */
     public AlienBug(Player player) {
-        super("Alien Bug", 'a', 2);
+        super("Feature-" + random.nextInt(0,999), 'a', 2);
         this.behaviours.put(999, new WanderBehaviour());
-        this.behaviours.put(2, new FollowBehaviour(player));
+        this.behaviours.put(2, new FollowBehaviour());
         this.behaviours.put(1, new PickupBehaviour());
     }
 
@@ -76,4 +80,6 @@ public class AlienBug extends HostileMob
         }
         return super.unconscious(map);
     }
+
+
 }

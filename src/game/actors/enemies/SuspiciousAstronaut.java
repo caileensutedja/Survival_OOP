@@ -1,7 +1,7 @@
 package game.actors.enemies;
 
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
-import game.behaviours.AttackPlayerBehaviour;
+import game.behaviours.AttackBehaviour;
 import game.behaviours.WanderBehaviour;
 
 /**
@@ -15,7 +15,7 @@ public class SuspiciousAstronaut extends HostileMob
     public SuspiciousAstronaut()
     {
         super("Suspicious Astronaut", 'ඞ', 99);
-        this.behaviours.put(1, new AttackPlayerBehaviour());
+        this.behaviours.put(1, new AttackBehaviour());
         this.behaviours.put(999, new WanderBehaviour());
         this.mobBaseDamage = 99;
         this.mobAttackVerb = "bonk!";

@@ -27,7 +27,7 @@ import java.util.Map;
 public abstract class HostileMob extends Actor {
 
     protected Map<Integer, Behaviour> behaviours = new HashMap<>();
-    protected String mobName;
+    public String mobName;
     protected char mobDisplayChar;
     protected int mobHitPoints;
     protected int mobBaseDamage;
@@ -88,4 +88,9 @@ public abstract class HostileMob extends Actor {
         }
         return actions;
     }
+
+    public void setMobName(String mobName) {
+        this.mobName = mobName;
+    }
+
 }
