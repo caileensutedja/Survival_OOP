@@ -8,13 +8,33 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
+/**\
+ * Follow Behaviour for Mobs that need to follow a particular actor
+ *
+ * Initially Created by:
+ * @author FIT2099 Team
+ *
+ * Built Upon by:
+ * @author kylepatocs
+ */
 public class FollowBehaviour implements Behaviour {
 
     private final Actor target;
 
+    /**
+     * Constructor
+     * @param subject the actor that is followed
+     */
     public FollowBehaviour(Actor subject) {
         this.target = subject;
     }
+
+    /**
+     * Create an action to move the actor in the direction of its target.
+     * @param actor the Actor acting
+     * @param map the GameMap containing the Actor
+     * @return either null or a new action to move the actor in the direction of the target
+     */
     @Override
     public Action getAction(Actor actor, GameMap map) {
         if (!map.contains(target) || !map.contains(actor)) {
@@ -28,7 +48,6 @@ public class FollowBehaviour implements Behaviour {
             if (destination.canActorEnter(actor)) {
                 int newDistance = distance(destination, targetLocation);
                 if (newDistance < currentDistance) {
-                    System.out.println("Following");
                     return new MoveActorAction(destination, exit.getName());
                 }
             }

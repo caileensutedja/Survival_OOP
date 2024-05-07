@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
 import java.util.List;
+import java.util.Random;
 
 /**
  * A behavior that enables an Actor to pick up the first available item from the ground at its current location.
@@ -17,7 +18,7 @@ import java.util.List;
  */
 public class PickupBehaviour implements Behaviour
 {
-
+    private Random random = new Random();
     /**
      * Determines the action to be performed by the Actor in terms of item collection from the ground.
      * This method checks if there are any items at the Actor's current location, and if so,
@@ -34,7 +35,8 @@ public class PickupBehaviour implements Behaviour
         List<Item> items = actorLocation.getItems();
 
         if (!items.isEmpty()) {
-            Item itemToPickUp = items.get(0);
+            int itemPickedUp = random.nextInt(0,items.size());
+            Item itemToPickUp = items.get(itemPickedUp);
             return new PickUpAction(itemToPickUp);
         }
 
