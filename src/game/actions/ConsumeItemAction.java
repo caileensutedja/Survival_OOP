@@ -41,15 +41,18 @@ public class ConsumeItemAction extends Action {
         if (target.getAttribute(BaseActorAttributes.HEALTH) != target.getAttributeMaximum(BaseActorAttributes.HEALTH)) {
             target.heal(regenerationAmount);
             target.removeItemFromInventory(consumable);
-
             }
             String string = target + " consumed " + consumable + " and gained " + regenerationAmount + "HP as a result!\n" +
                     "New HP is " + target.getAttribute(BaseActorAttributes.HEALTH) + "/" + target.getAttributeMaximum(BaseActorAttributes.HEALTH);
             if (!target.isConscious()) {
                 return string + target.unconscious(actor, map);
         }
-        else {
-            return target + " is already fully healed";
+        else{
+            if(target.getAttribute(BaseActorAttributes.HEALTH) != target.getAttributeMaximum(BaseActorAttributes.HEALTH)){
+                return target + " gained " + regenerationAmount + "HP as a result!";}
+            else{
+                return target + " is fully healed.";
+            }
         }
 
     }
