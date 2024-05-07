@@ -1,6 +1,7 @@
 package game.spawners;
 
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.Player;
 import game.actors.enemies.AlienBug;
 
 import java.util.Random;
@@ -9,6 +10,7 @@ public class AlienBugSpawner implements Spawnable
 {
     private int spawnOdds = 10;
     private Random random = new Random();
+    private Player player;
 
     /**
      * Modifiable Constructor.
@@ -21,7 +23,7 @@ public class AlienBugSpawner implements Spawnable
     /**
      * Default constructor sets the spawn odds to 10%.
      */
-    public AlienBugSpawner() {
+    public AlienBugSpawner(Player player) {
     }
 
     /**
@@ -43,7 +45,7 @@ public class AlienBugSpawner implements Spawnable
     @Override
     public void spawnActors(Location spawnSquare) {
         if (!spawnSquare.containsAnActor()) {
-            spawnSquare.addActor(new AlienBug());
+            spawnSquare.addActor(new AlienBug(player));//this doesnt work, implement cannot change the argument right now its just a placeholder so the application runs
         }
     }
 }
