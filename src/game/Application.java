@@ -86,6 +86,9 @@ public class Application {
         Item metalpipe = new MetalPipe();
         gameMap.at(16,10).addItem(metalpipe);
 
+        gameMap.at(10, 10).setGround(new Crater(new AlienBugSpawner()));
+        gameMap.at(16,14). setGround(new Crater(new SuspiciousAstronautSpawner()));
+
 
         gameMap.at(10, 10).setGround(new Crater(new AlienBugSpawner(player)));
         gameMap.at(16,14). setGround(new Crater(new SuspiciousAstronautSpawner()));
