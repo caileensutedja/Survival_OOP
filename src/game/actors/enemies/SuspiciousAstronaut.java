@@ -33,5 +33,12 @@ public class SuspiciousAstronaut extends HostileMob
         this.mobHitRate = mobHitRate;
     }
 
-
+    /**
+     * Creates new intrinsic weapon based off the Huntsman Spider baseDamage and hitRate
+     * @return intrinsicWeapon
+     */
+    @Override
+    public IntrinsicWeapon getIntrinsicWeapon() {
+        return new IntrinsicWeapon(mobBaseDamage, mobAttackVerb, mobHitRate);
+    }
 }
