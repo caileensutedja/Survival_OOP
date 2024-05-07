@@ -38,7 +38,7 @@ public class AlienBug extends HostileMob
     public AlienBug(Player player) {
         super("Feature-" + random.nextInt(0,999), 'a', 2);
         this.behaviours.put(999, new WanderBehaviour());
-        this.behaviours.put(2, new FollowBehaviour());
+        this.behaviours.put(2, new FollowBehaviour(player));
         this.behaviours.put(1, new PickupBehaviour());
     }
 

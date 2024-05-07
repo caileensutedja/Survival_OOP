@@ -24,6 +24,7 @@ public class AlienBugSpawner implements Spawnable
      * Default constructor sets the spawn odds to 10%.
      */
     public AlienBugSpawner(Player player) {
+        this.player = player;
     }
 
     /**
@@ -45,7 +46,7 @@ public class AlienBugSpawner implements Spawnable
     @Override
     public void spawnActors(Location spawnSquare) {
         if (!spawnSquare.containsAnActor()) {
-            spawnSquare.addActor(new AlienBug(player));//this doesnt work, implement cannot change the argument right now its just a placeholder so the application runs
+            spawnSquare.addActor(new AlienBug(player));
         }
     }
 }
