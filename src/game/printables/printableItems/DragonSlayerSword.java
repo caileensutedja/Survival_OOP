@@ -1,10 +1,12 @@
-package game;
+package game.printables.printableItems;
+import game.grounds.computer.ComputerTerminalCreatable;
 import game.actors.Status;
+import game.printables.PrintableWeaponItem;
 
 /**
  * DragonSlayerSword concrete class that inherits PrintableWeaponItem and implements ComputerTerminalCreatable
  */
-public class DragonSlayerSword extends PrintableWeaponItem implements ComputerTerminalCreatable{
+public class DragonSlayerSword extends PrintableWeaponItem implements ComputerTerminalCreatable {
     public static final String NAME = "Dragon Slayer Sword";
 
     /**

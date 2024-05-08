@@ -11,10 +11,17 @@ import edu.monash.fit2099.engine.positions.World;
 import game.actors.enemies.HuntsmanSpider;
 import game.actors.Player;
 import game.grounds.*;
+import game.grounds.computer.ComputerTerminal;
 import game.items.scraps.LargeBolt;
 import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
 import game.grounds.trees.InheritreeSapling;
+import game.printables.PrintableConsume;
+import game.printables.PrintableUselessItem;
+import game.printables.PrintableWeaponItem;
+import game.printables.printableItems.DragonSlayerSword;
+import game.printables.printableItems.EnergyDrink;
+import game.printables.printableItems.ToiletPaperRoll;
 import game.spawners.HuntsmanSpiderSpawner;
 
 /**

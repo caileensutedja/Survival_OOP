@@ -1,9 +1,12 @@
-package game;
+package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.printables.printableItems.DragonSlayerSword;
+import game.printables.printableItems.EnergyDrink;
+import game.printables.printableItems.ToiletPaperRoll;
 
 import java.util.Random;
 

@@ -1,17 +1,16 @@
-package game;
+package game.printables;
 
 import edu.monash.fit2099.engine.items.Item;
 
 /**
- * PrintableUselessItem abstract class is the base class for all the
- * useless items that can be printed by the computer terminal
+ * PrintableConsume abstract class is the base class for all the
+ * items that can be printed by the computer terminal and consumed by the actor
  * @author Kaihong Zheng
  */
-public class PrintableUselessItem extends Item {
-    protected String name;
-    protected char dispayChar;
-
-    protected boolean portable;
+public abstract class PrintableConsume extends Item{
+    private String name;
+    private char dispayChar;
+    private boolean portable;
     private int probability;
     private int price;
 
@@ -55,7 +54,6 @@ public class PrintableUselessItem extends Item {
         return price;
     }
 
-
     /**
      * Constructor
      * @param name name of the item
@@ -64,7 +62,7 @@ public class PrintableUselessItem extends Item {
      * @param probability probability of random events on the price
      * @param price credit cost to print the item from computer terminal
      */
-    public PrintableUselessItem(String name, char displayChar, boolean portable, int probability, int price) {
+    public PrintableConsume(String name, char displayChar, boolean portable, int probability, int price) {
         super(name, displayChar, portable);
         this.name = name;
         this.dispayChar = displayChar;

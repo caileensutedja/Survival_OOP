@@ -1,14 +1,13 @@
-package game;
+package game.printables;
 
-import edu.monash.fit2099.engine.weapons.WeaponItem;
+import edu.monash.fit2099.engine.items.Item;
 
 /**
- * PrintableWeaponItem abstract class is the base class for all the
- * items that can be printed by the computer terminal and be used to attack
+ * PrintableUselessItem abstract class is the base class for all the
+ * useless items that can be printed by the computer terminal
  * @author Kaihong Zheng
  */
-public abstract class PrintableWeaponItem extends WeaponItem {
-
+public class PrintableUselessItem extends Item {
     protected String name;
     protected char dispayChar;
 
@@ -56,24 +55,21 @@ public abstract class PrintableWeaponItem extends WeaponItem {
         return price;
     }
 
+
     /**
      * Constructor
      * @param name name of the item
      * @param displayChar display character of item on gameMap
-     * @param damage damage of the weapon
-     * @param verb action verb
-     * @param hitRate accuracy of the weapon
      * @param portable if the item is portable
      * @param probability probability of random events on the price
      * @param price credit cost to print the item from computer terminal
      */
-    public PrintableWeaponItem(String name, char displayChar, int damage, String verb, int hitRate, boolean portable, int probability, int price) {
-        super(name, displayChar, damage, verb, hitRate);
+    public PrintableUselessItem(String name, char displayChar, boolean portable, int probability, int price) {
+        super(name, displayChar, portable);
         this.name = name;
         this.dispayChar = displayChar;
         this.portable = portable;
         this.probability = probability;
         this.price = price;
     }
-
 }

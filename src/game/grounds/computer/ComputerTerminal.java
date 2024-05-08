@@ -1,17 +1,21 @@
-package game;
+package game.grounds.computer;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.printables.PrintableConsume;
+import game.printables.PrintableUselessItem;
+import game.printables.PrintableWeaponItem;
+
 import java.util.ArrayList;
 
 /**
  * ComputerTerminal class that extends Ground and implements ComputerTerminalCreatable
  * Adds different types of printables into the list and then returning a list of actions.
  */
-public class ComputerTerminal extends Ground implements ComputerTerminalCreatable{
+public class ComputerTerminal extends Ground implements ComputerTerminalCreatable {
 
     private ArrayList<PrintableConsume> printableConsumes = new ArrayList<>();
     private ArrayList<PrintableWeaponItem> printableWeaponItems= new ArrayList<>();

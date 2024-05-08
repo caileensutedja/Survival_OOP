@@ -1,9 +1,11 @@
-package game;
+package game.printables.printableItems;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import game.grounds.computer.ComputerTerminalCreatable;
 import game.items.foods.Consumable;
+import game.printables.PrintableConsume;
 
 /**
  * EnergyDrink class that extends PrintableConsume it implements
