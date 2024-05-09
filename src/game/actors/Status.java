@@ -7,9 +7,10 @@ package game.actors;
  * @author Riordan D. Alfredo
  * Modified by:
  * @author kylepatocs
+ * @author caileensutedja
  */
 
 public enum Status {
     HOSTILE_TO_ENEMY, ATTACK_ENEMY,
-    POTENTIALLY_EXPIRED
+    POTENTIALLY_EXPIRED, CONSUMABLE
 }

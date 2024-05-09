@@ -12,10 +12,12 @@ import game.actors.enemies.HuntsmanSpider;
 import game.actors.Player;
 import game.grounds.*;
 import game.grounds.computer.ComputerTerminal;
+import game.items.foods.JarOfPickles;
 import game.items.scraps.LargeBolt;
 import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
 import game.grounds.trees.InheritreeSapling;
+import game.items.scraps.PotOfGold;
 import game.printables.PrintableConsume;
 import game.printables.PrintableUselessItem;
 import game.printables.PrintableWeaponItem;
@@ -87,6 +89,12 @@ public class Application {
 
         Item metalpipe = new MetalPipe();
         gameMap.at(16,10).addItem(metalpipe);
+
+        //Req3
+        Item jarOfPickles = new JarOfPickles();
+        gameMap.at(7,9).addItem(jarOfPickles);
+        Item potOfGold = new PotOfGold();
+        gameMap.at(7,9).addItem(potOfGold);
 
         //Req4
         ComputerTerminal computerTerminal = new ComputerTerminal();

@@ -4,14 +4,18 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import game.actions.ConsumeItemAction;
+import game.actors.Status;
 
 /**
  * Abstract class of all fruits that can be created
  *
  * Created By:
  * @author kylepatocs
+ * Modified By:
+ * @author caileensutedja
  */
-public abstract class Food extends Item implements Consumable {
+public abstract class Food extends Item {
     protected String name;
     protected char displayChar;
     protected boolean portable;
@@ -29,6 +33,7 @@ public abstract class Food extends Item implements Consumable {
         this.displayChar = displayChar;
         this.portable = portable;
         this.healthRestore = healthRestore;
+        this.addCapability(Status.CONSUMABLE);
     }
 
     /**
@@ -39,7 +44,7 @@ public abstract class Food extends Item implements Consumable {
     @Override
     public ActionList allowableActions(Actor actor) {
         ActionList actions = new ActionList();
-        Action consumeItemAction = getConsumableAction(actor, this, getHealthRestore());
+        Action consumeItemAction = new ConsumeItemAction(actor, this, getHealthRestore());
         actions.add(consumeItemAction);
         return actions;
     }

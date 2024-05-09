@@ -3,8 +3,9 @@ package game.printables.printableItems;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import game.actions.ConsumeItemAction;
+import game.actors.Status;
 import game.grounds.computer.ComputerTerminalCreatable;
-import game.items.foods.Consumable;
 import game.printables.PrintableConsume;
 
 /**
@@ -12,7 +13,7 @@ import game.printables.PrintableConsume;
  * ComputerTerminal.
  * @author Kaihong Zheng
  */
-public class EnergyDrink extends PrintableConsume implements ComputerTerminalCreatable, Consumable{
+public class EnergyDrink extends PrintableConsume implements ComputerTerminalCreatable{
 
     public static final String NAME = "Energy drink";
     private static final int HEAL_POINT = 1;
@@ -24,6 +25,7 @@ public class EnergyDrink extends PrintableConsume implements ComputerTerminalCre
     public EnergyDrink(){
         super(NAME, '*', true, 20, 10);
         this.healPoint = HEAL_POINT;
+        this.addCapability(Status.CONSUMABLE);
     }
 
     /**
@@ -64,7 +66,7 @@ public class EnergyDrink extends PrintableConsume implements ComputerTerminalCre
     @Override
     public ActionList allowableActions(Actor actor) {
         ActionList actions = new ActionList();
-        Action consumeItemAction = getConsumableAction(actor, this, getHealPoint());
+        Action consumeItemAction = new ConsumeItemAction(actor, this, getHealPoint());
         actions.add(consumeItemAction);
         return actions;
     }

@@ -12,6 +12,8 @@ import game.actors.Status;
  *
  * Created By:
  * @author kylepatocs
+ * Modified By:
+ * @author caileensutedja
  */
 public class ConsumeItemAction extends Action {
     private Actor target;
@@ -31,30 +33,32 @@ public class ConsumeItemAction extends Action {
     }
 
     /**
-     * Adds regeneration amount to the targets health
+     * Adds regeneration amount to the targets health if the item is consumable.
      * @param actor The actor performing the action.
      * @param map The map the actor is on.
      * @return string output as a result of consume action
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        if (target.getAttribute(BaseActorAttributes.HEALTH) != target.getAttributeMaximum(BaseActorAttributes.HEALTH)) {
-            target.heal(regenerationAmount);
-            target.removeItemFromInventory(consumable);
+        if (consumable.hasCapability(Status.CONSUMABLE)) {
+            if (target.getAttribute(BaseActorAttributes.HEALTH) != target.getAttributeMaximum(BaseActorAttributes.HEALTH)) {
+                target.heal(regenerationAmount);
+                target.removeItemFromInventory(consumable);
             }
             String string = target + " consumed " + consumable + " and gained " + regenerationAmount + "HP as a result!\n" +
                     "New HP is " + target.getAttribute(BaseActorAttributes.HEALTH) + "/" + target.getAttributeMaximum(BaseActorAttributes.HEALTH);
             if (!target.isConscious()) {
                 return string + target.unconscious(actor, map);
-        }
-        else{
-            if(target.getAttribute(BaseActorAttributes.HEALTH) != target.getAttributeMaximum(BaseActorAttributes.HEALTH)){
-                return target + " gained " + regenerationAmount + "HP as a result!";}
-            else{
-                return target + " is fully healed.";
+            } else {
+                if (target.getAttribute(BaseActorAttributes.HEALTH) != target.getAttributeMaximum(BaseActorAttributes.HEALTH)) {
+                    return target + " gained " + regenerationAmount + "HP as a result!";
+                } else {
+                    return target + " is fully healed.";
+                }
             }
+        }else{
+            return "Item is not consumable.";
         }
-
     }
 
     /**

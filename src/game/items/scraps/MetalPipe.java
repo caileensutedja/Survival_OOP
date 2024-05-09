@@ -2,7 +2,6 @@ package game.items.scraps;
 
 import edu.monash.fit2099.engine.weapons.WeaponItem;
 import game.actors.Status;
-import game.items.foods.Consumable;
 
 /**
  * Metal Pipe Object

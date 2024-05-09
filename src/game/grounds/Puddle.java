@@ -7,7 +7,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.DrinkAction;
 import game.actors.Ability;
-import game.items.foods.Consumable;
+
 
 /**
  * A class that represents the floor inside a building.
@@ -15,8 +15,9 @@ import game.items.foods.Consumable;
  * @author Riordan D. Alfredo
  * Modified by:
  * @author kylepatocs
+ * @author caileensutedja
  */
-public class Puddle extends Ground implements Consumable {
+public class Puddle extends Ground{
     private final int INCREASES_MAX_HP = 1;
     /**
      * Constructor
@@ -25,6 +26,14 @@ public class Puddle extends Ground implements Consumable {
         super('~');
     }
 
+    /**
+     * Adding the action that can be done with the puddle.
+     *
+     * @param actor the Actor acting
+     * @param location the current Location
+     * @param direction the direction of the Ground from the Actor
+     * @return The actions.
+     */
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = new ActionList();
@@ -34,6 +43,11 @@ public class Puddle extends Ground implements Consumable {
         return actions;
 }
 
+    /**
+     * Returns the string description of the class.
+     *
+     * @return The puddle string.
+     */
     @Override
     public String toString() {
         return "Puddle";
