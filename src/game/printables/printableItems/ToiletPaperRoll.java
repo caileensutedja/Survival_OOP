@@ -4,9 +4,9 @@ import game.grounds.computer.ComputerTerminalCreatable;
 import game.printables.PrintableUselessItem;
 
 /**
- * ToiletPaperRoll class that inherits PrintableUselessItem and implements ComputerTerminalCreatable
+ * ToiletPaperRoll class that inherits PrintableUselessItem
  */
-public class ToiletPaperRoll extends PrintableUselessItem implements ComputerTerminalCreatable {
+public class ToiletPaperRoll extends PrintableUselessItem {
 
     public static final String NAME = "Toilet Paper Roll";
     public static final int OVER_SUPPLY_PRICE = 1;

@@ -9,11 +9,10 @@ import game.grounds.computer.ComputerTerminalCreatable;
 import game.printables.PrintableConsume;
 
 /**
- * EnergyDrink class that extends PrintableConsume it implements
- * ComputerTerminal.
+ * EnergyDrink class that extends PrintableConsume
  * @author Kaihong Zheng
  */
-public class EnergyDrink extends PrintableConsume implements ComputerTerminalCreatable{
+public class EnergyDrink extends PrintableConsume{
 
     public static final String NAME = "Energy drink";
     private static final int HEAL_POINT = 1;

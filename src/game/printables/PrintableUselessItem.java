@@ -7,7 +7,7 @@ import edu.monash.fit2099.engine.items.Item;
  * useless items that can be printed by the computer terminal
  * @author Kaihong Zheng
  */
-public class PrintableUselessItem extends Item {
+public abstract class PrintableUselessItem extends Item {
     protected String name;
     protected char dispayChar;
 

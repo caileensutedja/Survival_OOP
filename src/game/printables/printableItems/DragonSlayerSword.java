@@ -4,9 +4,10 @@ import game.actors.Status;
 import game.printables.PrintableWeaponItem;
 
 /**
- * DragonSlayerSword concrete class that inherits PrintableWeaponItem and implements ComputerTerminalCreatable
+ * DragonSlayerSword concrete class that inherits PrintableWeaponItem
+ * @author Kaihong Zheng
  */
-public class DragonSlayerSword extends PrintableWeaponItem implements ComputerTerminalCreatable {
+public class DragonSlayerSword extends PrintableWeaponItem{
     public static final String NAME = "Dragon Slayer Sword";
 
     /**
