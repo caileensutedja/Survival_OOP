@@ -12,7 +12,13 @@ import game.behaviours.WanderBehaviour;
 import java.util.Random;
 
 /**
- * Represents an Alien Bug
+ * Represents an Alien Bug Class
+ *
+ * Created By:
+ * @author FIT2099 Team
+ * Modified By:
+ * @author Callista Cleine
+ * @author Rafie
  */
 public class AlienBug extends HostileMob
 {
