@@ -64,7 +64,7 @@ public class ConsumeItemAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        if(actor.hasCapability(Status.POTENTIALLY_EXPIRED)) {
+        if(consumable.hasCapability(Status.POTENTIALLY_EXPIRED)) {
             return target + " consumes " + consumable;
         }
         return target + " consumes " + consumable + " for " + regenerationAmount + " HP";
