@@ -12,17 +12,21 @@ import game.actors.enemies.HuntsmanSpider;
 import game.actors.Player;
 import game.grounds.*;
 import game.grounds.computer.ComputerTerminal;
+import game.items.foods.JarOfPickles;
 import game.items.scraps.LargeBolt;
 import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
 import game.grounds.trees.InheritreeSapling;
+import game.items.scraps.PotOfGold;
 import game.printables.PrintableConsume;
 import game.printables.PrintableUselessItem;
 import game.printables.PrintableWeaponItem;
 import game.printables.printableItems.DragonSlayerSword;
 import game.printables.printableItems.EnergyDrink;
 import game.printables.printableItems.ToiletPaperRoll;
+import game.spawners.AlienBugSpawner;
 import game.spawners.HuntsmanSpiderSpawner;
+import game.spawners.SuspiciousAstronautSpawner;
 
 /**
  * The main class to start the game.
@@ -69,10 +73,6 @@ public class Application {
             }
         }
 
-        gameMap.at(7, 9).addActor(new HuntsmanSpider());
-        gameMap.at(15, 8).addActor(new HuntsmanSpider());
-
-
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
 
@@ -88,6 +88,14 @@ public class Application {
         Item metalpipe = new MetalPipe();
         gameMap.at(16,10).addItem(metalpipe);
 
+        //Req2
+        gameMap.at(16, 2).setGround(new Crater(new AlienBugSpawner(player)));
+        gameMap.at(20, 7).setGround(new Crater(new SuspiciousAstronautSpawner()));
+
+        //Req3
+        gameMap.at(10,10).addItem(new JarOfPickles());
+        gameMap.at(20,10).addItem(new PotOfGold());
+
         //Req4
         ComputerTerminal computerTerminal = new ComputerTerminal();
         PrintableConsume energyDrink = new EnergyDrink();
@@ -101,5 +109,13 @@ public class Application {
 
 
         world.run();
+        for (String line : FancyMessage.YOU_ARE_FIRED.split("\n")) {
+            new Display().println(line);
+            try {
+                Thread.sleep(200);
+            } catch (Exception exception) {
+                exception.printStackTrace();
+            }
+        }
     }
 }
