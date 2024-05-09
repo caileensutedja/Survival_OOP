@@ -11,12 +11,17 @@ import edu.monash.fit2099.engine.positions.World;
 import game.actors.enemies.HuntsmanSpider;
 import game.actors.Player;
 import game.grounds.*;
-import game.items.foods.JarOfPickles;
+import game.grounds.computer.ComputerTerminal;
 import game.items.scraps.LargeBolt;
 import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
 import game.grounds.trees.InheritreeSapling;
-import game.items.scraps.PotOfGold;
+import game.printables.PrintableConsume;
+import game.printables.PrintableUselessItem;
+import game.printables.PrintableWeaponItem;
+import game.printables.printableItems.DragonSlayerSword;
+import game.printables.printableItems.EnergyDrink;
+import game.printables.printableItems.ToiletPaperRoll;
 import game.spawners.HuntsmanSpiderSpawner;
 
 /**
@@ -83,24 +88,18 @@ public class Application {
         Item metalpipe = new MetalPipe();
         gameMap.at(16,10).addItem(metalpipe);
 
-        Item jarOfPickles = new JarOfPickles();
-        gameMap.at(7,8).addItem(jarOfPickles);
-        gameMap.at(8,8).addItem(jarOfPickles);
-
-        Item potOfGold = new PotOfGold();
-        gameMap.at(6,8).addItem(potOfGold);
-        gameMap.at(8,7).addItem(potOfGold);
+        //Req4
+        ComputerTerminal computerTerminal = new ComputerTerminal();
+        PrintableConsume energyDrink = new EnergyDrink();
+        PrintableWeaponItem dragonSlayerSword = new DragonSlayerSword();
+        PrintableUselessItem toiletPaperRoll = new ToiletPaperRoll();
+        computerTerminal.addPrintableConsume(energyDrink);
+        computerTerminal.addPrintableWeaponItems(dragonSlayerSword);
+        computerTerminal.addPrintableUselessItems(toiletPaperRoll);
+        gameMap.at(14,6).setGround(computerTerminal);
+        player.addBalance(1000);
 
 
         world.run();
-
-        for (String line : FancyMessage.YOU_ARE_FIRED.split("\n")) {
-            new Display().println(line);
-            try {
-                Thread.sleep(200);
-            } catch (Exception exception) {
-                exception.printStackTrace();
-            }
-        }
     }
 }
