@@ -1,14 +1,11 @@
 package game.items.foods;
 
-import edu.monash.fit2099.engine.items.Item;
-import game.actors.Status;
-
 /**
  * SmallFruit Object
  *
  * @author kylepatocs
  */
-public class SmallFruit extends Fruit {
+public class SmallFruit extends Food {
     /**
      * Default Constructor
      */

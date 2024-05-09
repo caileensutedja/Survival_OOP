@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.actors.Status;
 
 /**
  * Action for actor to consume Item
@@ -40,12 +41,20 @@ public class ConsumeItemAction extends Action {
         if (target.getAttribute(BaseActorAttributes.HEALTH) != target.getAttributeMaximum(BaseActorAttributes.HEALTH)) {
             target.heal(regenerationAmount);
             target.removeItemFromInventory(consumable);
-            return target + " consumed " + consumable + " and gained " + regenerationAmount + "HP as a result!\n" +
+            }
+            String string = target + " consumed " + consumable + " and gained " + regenerationAmount + "HP as a result!\n" +
                     "New HP is " + target.getAttribute(BaseActorAttributes.HEALTH) + "/" + target.getAttributeMaximum(BaseActorAttributes.HEALTH);
+            if (!target.isConscious()) {
+                return string + target.unconscious(actor, map);
         }
-        else {
-            return target + " is already fully healed";
+        else{
+            if(target.getAttribute(BaseActorAttributes.HEALTH) != target.getAttributeMaximum(BaseActorAttributes.HEALTH)){
+                return target + " gained " + regenerationAmount + "HP as a result!";}
+            else{
+                return target + " is fully healed.";
+            }
         }
+
     }
 
     /**
@@ -55,6 +64,9 @@ public class ConsumeItemAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
+        if(consumable.hasCapability(Status.POTENTIALLY_EXPIRED)) {
+            return target + " consumes " + consumable;
+        }
         return target + " consumes " + consumable + " for " + regenerationAmount + " HP";
     }
 }
