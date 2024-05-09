@@ -6,6 +6,15 @@ import game.actors.enemies.AlienBug;
 
 import java.util.Random;
 
+/**
+ * Represents an Alien Bug Spawner Class
+ *
+ * Created By:
+ * @author FIT2099 Team
+ * Modified By:
+ * @author Callista Cleine
+ * @author Rafie
+ */
 public class AlienBugSpawner implements Spawnable
 {
     private int spawnOdds = 10;
