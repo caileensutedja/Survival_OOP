@@ -8,6 +8,8 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
+import java.util.List;
+
 /**\
  * Follow Behaviour for Mobs that need to follow a particular actor
  *
@@ -42,15 +44,18 @@ public class FollowBehaviour implements Behaviour {
         }
         Location mobLocation = map.locationOf(actor);
         Location targetLocation = map.locationOf(target);
+
         int currentDistance = distance(mobLocation, targetLocation);
-        for (Exit exit : mobLocation.getExits()) {
-            Location destination = exit.getDestination();
-            if (destination.canActorEnter(actor)) {
-                int newDistance = distance(destination, targetLocation);
-                if (newDistance < currentDistance) {
-                    return new MoveActorAction(destination, exit.getName());
+        if (currentDistance <= 2) {
+            for (Exit exit : mobLocation.getExits()) {
+                Location destination = exit.getDestination();
+                if (destination.canActorEnter(actor)) {
+                    int newDistance = distance(destination, targetLocation);
+                    if (newDistance < currentDistance) {
+                        return new MoveActorAction(destination, exit.getName());
+                        }
+                    }
                 }
-            }
         }
 
         return null;
