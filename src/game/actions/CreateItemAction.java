@@ -14,7 +14,6 @@ import java.util.Random;
  */
 public class CreateItemAction extends Action {
 
-    Random random = new Random();
     private Actor target;
     private PurchasableItem item;
 
