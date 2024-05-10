@@ -44,11 +44,13 @@ public class CreateItemAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
 
-
-        if (!item.attemptPurchase(target))
-            return "Your wallet balance is not enough to purchase " + item.getItemName() + " which cost " + item.getPrice() + ". Your balance: " + target.getBalance();
-
-        return "Purchase successful, " + item.getPrice() + " credits has being deducted. " + item.getItemName() + " has being added to your inventory. Your remaining balance: " + target.getBalance();
+        if (target.getBalance() >= item.getPrice()) {
+            if (!item.attemptPurchase(target)) {
+                return "Error has occurred: " + item.getPrice() + " credits has been deducted from your balance. Your balance: " + target.getBalance();
+            }
+            return "Purchase successful, " + item.getPrice() + " credits has being deducted. " + item.getItemName() + " has being added to your inventory. Your remaining balance: " + target.getBalance();
+        }
+        return "Your wallet balance is not enough to purchase " + item.getItemName() + " which cost " + item.getPrice() + ". Your balance: " + target.getBalance();
     }
 
     /**
