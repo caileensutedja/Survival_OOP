@@ -3,7 +3,7 @@ package game.grounds.computer;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import game.actions.CreateItemAction;
-import game.printables.printableItems.PurchasableItem;
+import game.printables.PurchasableItem;
 
 /**
  * ComputerTerminalCreatable interface

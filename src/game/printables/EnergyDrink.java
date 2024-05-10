@@ -1,4 +1,4 @@
-package game.printables.printableItems;
+package game.printables;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
