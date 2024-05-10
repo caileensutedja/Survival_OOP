@@ -2,12 +2,8 @@ package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.printables.printableItems.DragonSlayerSword;
-import game.printables.printableItems.EnergyDrink;
 import game.printables.printableItems.PurchasableItem;
-import game.printables.printableItems.ToiletPaperRoll;
 
 import java.util.Random;
 
@@ -17,12 +13,8 @@ import java.util.Random;
  * @author Kaihong Zheng
  */
 public class CreateItemAction extends Action {
-
-    Random random = new Random();
     private Actor target;
     private PurchasableItem item;
-
-
 
     /**
      * Creates an CreateItemAction object
@@ -33,7 +25,6 @@ public class CreateItemAction extends Action {
         this.target = target;
         this.item = item;
     }
-
 
     /**
      * Adds item into the targets inventory if the requirements are meet

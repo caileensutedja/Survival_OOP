@@ -11,7 +11,7 @@ import java.util.ArrayList;
 
 /**
  * ComputerTerminal class that extends Ground and implements ComputerTerminalCreatable
- * Adds different types of printables into the list and then returning a list of actions.
+ * Adds purchaseableItems into the list and then returning a list of actions.
  */
 public class ComputerTerminal extends Ground implements ComputerTerminalCreatable {
 
@@ -25,8 +25,8 @@ public class ComputerTerminal extends Ground implements ComputerTerminalCreatabl
     }
 
     /**
-     *  Add PrintableUseless into the list
-     * @param computerCreatable An object that is able to be print by the terminal only can pick up and drop down
+     *  Add PurchasableItem into the list
+     * @param computerCreatable An item that is able to be print by the terminal
      */
     public void addPrintable(PurchasableItem computerCreatable){
         printable.add(computerCreatable);
@@ -36,6 +36,8 @@ public class ComputerTerminal extends Ground implements ComputerTerminalCreatabl
     /**
      * Creates CreateItemAction action returns a list of print action on the Computer Terminal
      * @param actor the actor that performs the action
+     * @param location location of the actor
+     * @param direction string representation of the positon
      * @return a print action
      */
     @Override

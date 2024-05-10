@@ -8,7 +8,7 @@ import game.actions.ConsumeItemAction;
 import game.actors.Status;
 
 /**
- * EnergyDrink class that extends PrintableConsume
+ * EnergyDrink class that extends Item and implements PurchasableItem
  * @author Kaihong Zheng
  */
 public class EnergyDrink extends Item implements PurchasableItem{
@@ -16,10 +16,8 @@ public class EnergyDrink extends Item implements PurchasableItem{
     public static final String NAME = "Energy drink";
     private static final int HEAL_POINT = 1;
     private int healPoint;
-
     private int price;
     private int probability;
-
     public static final int ORIGINAL_PRICE  = 10;
 
     /**
@@ -78,6 +76,13 @@ public class EnergyDrink extends Item implements PurchasableItem{
         return actions;
     }
 
+    /**
+     * Checks weather special event has occurred caused by the probability
+     * and preform the relative action to the prices. Then add the
+     * item to inventory and deduct the price if conditions are meet
+     * @param target - actor preforming the action
+     * @return -boolean weather it was successful or not
+     */
     @Override
     public boolean attemptPurchase(Actor target) {
         if ( random.nextInt(0,100) <= this.getProbability()){
@@ -91,26 +96,44 @@ public class EnergyDrink extends Item implements PurchasableItem{
         return true;
     }
 
+    /**
+     * Set a newPrice to the current item
+     * @param newPrice -  newPrice to be changed
+     */
     private void setPrice(int newPrice) {
         this.price = newPrice;
     }
 
+    /**
+     * Getter for name of the item
+     * @return String name of the item
+     */
     @Override
     public String getItemName() {
         return NAME;
     }
 
-
+    /**
+     * Price of the item
+     * @return integer representation of  the price
+     */
     @Override
     public int getPrice() {
         return this.price;
     }
 
+    /**
+     * Getter for the probability of special event on the price
+     * @return integer of probability of special event on the price
+     */
     @Override
     public int getProbability() {
         return this.probability;
     }
 
+    /**
+     * Setter to set back to the default price of item
+     */
     @Override
     public void setBackOriginalPrice() {
         this.price = ORIGINAL_PRICE;
