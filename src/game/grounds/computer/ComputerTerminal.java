@@ -5,9 +5,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.printables.PrintableConsume;
-import game.printables.PrintableUselessItem;
-import game.printables.PrintableWeaponItem;
+import game.printables.printableItems.PurchasableItem;
 
 import java.util.ArrayList;
 
@@ -17,9 +15,7 @@ import java.util.ArrayList;
  */
 public class ComputerTerminal extends Ground implements ComputerTerminalCreatable {
 
-    private ArrayList<PrintableConsume> printableConsumes = new ArrayList<>();
-    private ArrayList<PrintableWeaponItem> printableWeaponItems= new ArrayList<>();
-    private ArrayList<PrintableUselessItem> printableUselessItems= new ArrayList<>();
+    private ArrayList<PurchasableItem> printable = new ArrayList<>();
 
     /**
      * Constructor.
@@ -29,27 +25,11 @@ public class ComputerTerminal extends Ground implements ComputerTerminalCreatabl
     }
 
     /**
-     * Add PrintableConsume into the list
-     * @param computerCreatable An object that is able to be print by the terminal and consumed
-     */
-    public void addPrintableConsume(PrintableConsume computerCreatable){
-        printableConsumes.add(computerCreatable);
-    }
-
-    /**
-     * Add PrintableWeaponItem into the list
-     * @param computerCreatable An object that is able to be print by the terminal and used as weapon
-     */
-    public void addPrintableWeaponItems(PrintableWeaponItem computerCreatable){
-        printableWeaponItems.add(computerCreatable);
-    }
-
-    /**
      *  Add PrintableUseless into the list
      * @param computerCreatable An object that is able to be print by the terminal only can pick up and drop down
      */
-    public void addPrintableUselessItems(PrintableUselessItem computerCreatable){
-        printableUselessItems.add(computerCreatable);
+    public void addPrintable(PurchasableItem computerCreatable){
+        printable.add(computerCreatable);
     }
 
 
@@ -61,16 +41,8 @@ public class ComputerTerminal extends Ground implements ComputerTerminalCreatabl
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = new ActionList();
-        for (PrintableConsume computerTerminalCreatable: printableConsumes){
+        for (PurchasableItem computerTerminalCreatable: printable){
             Action createItemAction = getCreateActionPrintableConsume(actor, computerTerminalCreatable);
-            actions.add(createItemAction);
-        }
-        for (PrintableWeaponItem computerTerminalCreatable: printableWeaponItems){
-            Action createItemAction = getCreateActionPrintableWeaponItem(actor, computerTerminalCreatable);
-            actions.add(createItemAction);
-        }
-        for (PrintableUselessItem computerTerminalCreatable: printableUselessItems){
-            Action createItemAction = getCreateActionPrintableWeaponItem(actor, computerTerminalCreatable);
             actions.add(createItemAction);
         }
         return actions;

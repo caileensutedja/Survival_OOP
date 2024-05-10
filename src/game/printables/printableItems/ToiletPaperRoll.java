@@ -1,22 +1,28 @@
 package game.printables.printableItems;
 
-import game.grounds.computer.ComputerTerminalCreatable;
-import game.printables.PrintableUselessItem;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 
 /**
  * ToiletPaperRoll class that inherits PrintableUselessItem
  */
-public class ToiletPaperRoll extends PrintableUselessItem {
+public class ToiletPaperRoll extends Item implements PurchasableItem {
 
     public static final String NAME = "Toilet Paper Roll";
     public static final int OVER_SUPPLY_PRICE = 1;
+
+    private int price;
+    private int probability;
 
     /**
      * Default constructor
      */
     public ToiletPaperRoll(){
-        super(NAME, 's' , true, 75, 5);
+        super(NAME, 's' , true);
+        this.probability = 75;
+        this.price = 5;
     }
+
 
     /**
      * Modifiable constructor
@@ -27,6 +33,38 @@ public class ToiletPaperRoll extends PrintableUselessItem {
      * @param price credit cost to print the item from computer terminal
      */
     public ToiletPaperRoll(String name, char displayChar, boolean portable, int probability, int price) {
-        super(name, displayChar, portable, probability, price);
+        super(name, displayChar, portable);
+        this.probability = probability;
+        this.price = price;
+    }
+
+
+    @Override
+    public boolean attemptPurchase(Actor target) {
+        if (random.nextInt(100) <= this.getProbability()) {
+            this.setPrice(OVER_SUPPLY_PRICE);
+        }
+        target.deductBalance(price);
+        target.addItemToInventory(new ToiletPaperRoll());
+        return true;
+    }
+
+    private void setPrice(int newPrice) {
+        this.price = newPrice;
+    }
+
+    @Override
+    public String getItemName() {
+        return NAME;
+    }
+
+    @Override
+    public int getPrice() {
+        return this.price;
+    }
+
+    @Override
+    public int getProbability() {
+        return this.probability;
     }
 }

@@ -8,7 +8,6 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.actors.enemies.HuntsmanSpider;
 import game.actors.Player;
 import game.grounds.*;
 import game.grounds.computer.ComputerTerminal;
@@ -18,11 +17,9 @@ import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
 import game.grounds.trees.InheritreeSapling;
 import game.items.scraps.PotOfGold;
-import game.printables.PrintableConsume;
-import game.printables.PrintableUselessItem;
-import game.printables.PrintableWeaponItem;
 import game.printables.printableItems.DragonSlayerSword;
 import game.printables.printableItems.EnergyDrink;
+import game.printables.printableItems.PurchasableItem;
 import game.printables.printableItems.ToiletPaperRoll;
 import game.spawners.AlienBugSpawner;
 import game.spawners.HuntsmanSpiderSpawner;
@@ -98,12 +95,12 @@ public class Application {
 
         //Req4
         ComputerTerminal computerTerminal = new ComputerTerminal();
-        PrintableConsume energyDrink = new EnergyDrink();
-        PrintableWeaponItem dragonSlayerSword = new DragonSlayerSword();
-        PrintableUselessItem toiletPaperRoll = new ToiletPaperRoll();
-        computerTerminal.addPrintableConsume(energyDrink);
-        computerTerminal.addPrintableWeaponItems(dragonSlayerSword);
-        computerTerminal.addPrintableUselessItems(toiletPaperRoll);
+        PurchasableItem energyDrink = new EnergyDrink();
+        PurchasableItem dragonSlayerSword = new DragonSlayerSword();
+        PurchasableItem toiletPaperRoll = new ToiletPaperRoll();
+        computerTerminal.addPrintable(energyDrink);
+        computerTerminal.addPrintable(dragonSlayerSword);
+        computerTerminal.addPrintable(toiletPaperRoll);
         gameMap.at(14,6).setGround(computerTerminal);
         player.addBalance(1000);
 

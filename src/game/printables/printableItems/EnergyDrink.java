@@ -3,28 +3,32 @@ package game.printables.printableItems;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 import game.actions.ConsumeItemAction;
 import game.actors.Status;
-import game.grounds.computer.ComputerTerminalCreatable;
-import game.printables.PrintableConsume;
 
 /**
  * EnergyDrink class that extends PrintableConsume
  * @author Kaihong Zheng
  */
-public class EnergyDrink extends PrintableConsume{
+public class EnergyDrink extends Item implements PurchasableItem{
 
     public static final String NAME = "Energy drink";
     private static final int HEAL_POINT = 1;
     private int healPoint;
 
+    private int price;
+    private int probability;
+
     /**
      * Default Constructor
      */
     public EnergyDrink(){
-        super(NAME, '*', true, 20, 10);
+        super(NAME, '*', true);
         this.healPoint = HEAL_POINT;
         this.addCapability(Status.CONSUMABLE);
+        this.price = 10;
+        this.probability = 20;
     }
 
     /**
@@ -53,8 +57,10 @@ public class EnergyDrink extends PrintableConsume{
      * @param healPoint heal point of the item
      */
     public EnergyDrink(String name, char displayChar, boolean portability, int probability, int price, int healPoint) {
-        super(name, displayChar, portability, probability, price);
+        super(name, displayChar, portability);
         setHealPoint(healPoint);
+        this.probability = probability;
+        this.price =price;
     }
 
     /**
@@ -68,5 +74,38 @@ public class EnergyDrink extends PrintableConsume{
         Action consumeItemAction = new ConsumeItemAction(actor, this, getHealPoint());
         actions.add(consumeItemAction);
         return actions;
+    }
+
+    @Override
+    public boolean attemptPurchase(Actor target) {
+        if ( random.nextInt(0,100) <= this.getProbability()){
+            this.setPrice(this.getPrice() *2);
+        }
+        if (target.getBalance() < this.getPrice()){
+            return false;
+        }
+        target.deductBalance(this.getPrice());
+        target.addItemToInventory(new EnergyDrink());
+        return true;
+    }
+
+    private void setPrice(int newPrice) {
+        this.price = newPrice;
+    }
+
+    @Override
+    public String getItemName() {
+        return NAME;
+    }
+
+
+    @Override
+    public int getPrice() {
+        return this.price;
+    }
+
+    @Override
+    public int getProbability() {
+        return this.probability;
     }
 }
