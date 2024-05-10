@@ -13,6 +13,8 @@ public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
     private int price;
     private int probability;
 
+    public static final int ORIGINAL_PRICE  = 100;
+
     /**
      * Default constructor
      */
@@ -68,5 +70,10 @@ public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
     @Override
     public int getProbability() {
         return this.probability;
+    }
+
+    @Override
+    public void setBackOriginalPrice() {
+        this.price = ORIGINAL_PRICE;
     }
 }

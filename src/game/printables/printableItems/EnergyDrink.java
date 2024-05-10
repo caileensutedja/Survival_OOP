@@ -20,6 +20,8 @@ public class EnergyDrink extends Item implements PurchasableItem{
     private int price;
     private int probability;
 
+    public static final int ORIGINAL_PRICE  = 10;
+
     /**
      * Default Constructor
      */
@@ -27,7 +29,7 @@ public class EnergyDrink extends Item implements PurchasableItem{
         super(NAME, '*', true);
         this.healPoint = HEAL_POINT;
         this.addCapability(Status.CONSUMABLE);
-        this.price = 10;
+        this.price = ORIGINAL_PRICE;
         this.probability = 20;
     }
 
@@ -107,5 +109,10 @@ public class EnergyDrink extends Item implements PurchasableItem{
     @Override
     public int getProbability() {
         return this.probability;
+    }
+
+    @Override
+    public void setBackOriginalPrice() {
+        this.price = ORIGINAL_PRICE;
     }
 }

@@ -15,4 +15,6 @@ public interface PurchasableItem {
     int getPrice();
 
     int getProbability();
+
+    void setBackOriginalPrice();
 }

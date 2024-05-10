@@ -11,6 +11,8 @@ public class ToiletPaperRoll extends Item implements PurchasableItem {
     public static final String NAME = "Toilet Paper Roll";
     public static final int OVER_SUPPLY_PRICE = 1;
 
+    public static final int ORIGINAL_PRICE  = 5;
+
     private int price;
     private int probability;
 
@@ -20,7 +22,7 @@ public class ToiletPaperRoll extends Item implements PurchasableItem {
     public ToiletPaperRoll(){
         super(NAME, 's' , true);
         this.probability = 75;
-        this.price = 5;
+        this.price = ORIGINAL_PRICE;
     }
 
 
@@ -67,4 +69,10 @@ public class ToiletPaperRoll extends Item implements PurchasableItem {
     public int getProbability() {
         return this.probability;
     }
+
+    @Override
+    public void setBackOriginalPrice() {
+        this.price = ORIGINAL_PRICE;
+    }
+
 }
