@@ -13,7 +13,7 @@ public interface ComputerTerminalCreatable {
     /**
      * Creates a computer creatable object
      * @param actor the actor preforming action
-     * @param item the PrintableConsume
+     * @param item the  PurchasableItem
      * @return new CreateItemAction
      */
     default Action getCreateActionPrintableConsume(Actor actor, PurchasableItem item) {
