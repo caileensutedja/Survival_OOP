@@ -98,9 +98,11 @@ public class Application {
         PurchasableItem energyDrink = new EnergyDrink();
         PurchasableItem dragonSlayerSword = new DragonSlayerSword();
         PurchasableItem toiletPaperRoll = new ToiletPaperRoll();
+        PurchasableItem theseus = new Theseus();
         computerTerminal.addPrintable(energyDrink);
         computerTerminal.addPrintable(dragonSlayerSword);
         computerTerminal.addPrintable(toiletPaperRoll);
+        computerTerminal.addPrintable(theseus);
         gameMap.at(14,6).setGround(computerTerminal);
         player.addBalance(1000);
 
