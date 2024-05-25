@@ -3,7 +3,7 @@ package game;
 import edu.monash.fit2099.engine.actors.Actor;
 import game.printables.PurchasableItem;
 
-public class Theseus implements PurchasableItem {
+public class Theseus extends TeleportItem implements PurchasableItem {
 
     public static final String NAME = "Theseus";
     private int price;
@@ -13,6 +13,7 @@ public class Theseus implements PurchasableItem {
      * Default constructor
      */
     public Theseus(){
+        super(NAME, '^', false);
         this.price = 100;
         this.probability = 0;
     }
