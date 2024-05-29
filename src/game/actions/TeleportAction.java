@@ -6,10 +6,13 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
+import java.util.Random;
+
 public class TeleportAction extends Action {
 
     private Item item;
     private Location location;
+    private final Random random = new Random();
 
 
     public TeleportAction(Item item, Location location){
@@ -19,7 +22,10 @@ public class TeleportAction extends Action {
     }
     @Override
     public String execute(Actor actor, GameMap map) {
-        return null;
+        int newX = random.nextInt(map.getXRange().max());
+        int newY = random.nextInt(map.getYRange().max());
+        map.moveActor(actor, map.at(newX,newY));
+        return "Actor now has been teleported to (" +newX + ", " + newY + ")";
     }
 
     @Override

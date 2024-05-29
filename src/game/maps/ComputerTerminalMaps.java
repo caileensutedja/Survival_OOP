@@ -1,4 +1,4 @@
-package game;
+package game.maps;
 
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.GroundFactory;
