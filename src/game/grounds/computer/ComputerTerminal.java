@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actions.CreateItemAction;
 import game.printables.PurchasableItem;
 
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ import java.util.ArrayList;
  * ComputerTerminal class that extends Ground and implements ComputerTerminalCreatable
  * Adds purchaseableItems into the list and then returning a list of actions.
  */
-public class ComputerTerminal extends Ground implements ComputerTerminalCreatable {
+public class ComputerTerminal extends Ground{
 
     private ArrayList<PurchasableItem> printable = new ArrayList<>();
 
@@ -32,6 +33,10 @@ public class ComputerTerminal extends Ground implements ComputerTerminalCreatabl
         printable.add(computerCreatable);
     }
 
+    public Action getCreateActionPrintableConsume(PurchasableItem item) {
+        return new CreateItemAction(item);
+    }
+
 
     /**
      * Creates CreateItemAction action returns a list of print action on the Computer Terminal
@@ -44,7 +49,7 @@ public class ComputerTerminal extends Ground implements ComputerTerminalCreatabl
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = new ActionList();
         for (PurchasableItem computerTerminalCreatable: printable){
-            Action createItemAction = getCreateActionPrintableConsume(actor, computerTerminalCreatable);
+            Action createItemAction = getCreateActionPrintableConsume(computerTerminalCreatable);
             actions.add(createItemAction);
         }
         return actions;

@@ -13,16 +13,13 @@ import java.util.Random;
  * @author Kaihong Zheng
  */
 public class CreateItemAction extends Action {
-    private Actor target;
     private PurchasableItem item;
 
     /**
      * Creates an CreateItemAction object
-     * @param target - Actor performing action
      * @param item - item to be printed
      */
-    public CreateItemAction(Actor target, PurchasableItem item){
-        this.target = target;
+    public CreateItemAction(PurchasableItem item){
         this.item = item;
     }
 
@@ -35,20 +32,20 @@ public class CreateItemAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
 
-        if (target.getBalance() >= item.getPrice()) {
-            if (!item.attemptPurchase(target)) {
-                if (target.getBalance() < item.getPrice()) {
-                    String failMessage = String.format("Your wallet balance is not enough to purchase %s which cost %d credit. Your remaining balance is %d credit", item.getItemName(), item.getPrice(), target.getBalance());
+        if (actor.getBalance() >= item.getPrice()) {
+            if (!item.attemptPurchase(actor)) {
+                if (actor.getBalance() < item.getPrice()) {
+                    String failMessage = String.format("Your wallet balance is not enough to purchase %s which cost %d credit. Your remaining balance is %d credit", item.getItemName(), item.getPrice(), actor.getBalance());
                     item.setBackOriginalPrice();
                     return failMessage;
                 }
-                return "Error has occurred: " + item.getPrice() + " credits has been deducted from your balance. Your balance: " + target.getBalance();
+                return "Error has occurred: " + item.getPrice() + " credits has been deducted from your balance. Your balance: " + actor.getBalance();
             }
-            String successMessage = String.format("Purchase successful, " + item.getPrice() + " credits has being deducted. " + item.getItemName() + " has being added to your inventory. Your remaining balance: " + target.getBalance());
+            String successMessage = String.format("Purchase successful, " + item.getPrice() + " credits has being deducted. " + item.getItemName() + " has being added to your inventory. Your remaining balance: " + actor.getBalance());
             item.setBackOriginalPrice();
             return successMessage;
         }
-        return String.format("Your wallet balance is not enough to purchase %s which cost %d credit. Your remaining balance is %d credit", item.getItemName(), item.getPrice(), target.getBalance());
+        return String.format("Your wallet balance is not enough to purchase %s which cost %d credit. Your remaining balance is %d credit", item.getItemName(), item.getPrice(), actor.getBalance());
     }
 
     /**

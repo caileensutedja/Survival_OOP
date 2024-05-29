@@ -41,7 +41,7 @@ public class Application {
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
                 new Wall(), new Floor(), new Puddle());
 
-        List<String> map = Arrays.asList(
+        List<String> polymorphia = Arrays.asList(
                         "...~~~~.........~~~...........",
                         "...~~~~.......................",
                         "...~~~........................",
@@ -58,8 +58,44 @@ public class Application {
                         ".....~~~~~~~~~~~~~~~~........~",
                         ".....~~~~~~~~~~~~~~~~~~~....~~");
 
-        GameMap gameMap = new GameMap(groundFactory, map);
+        List<String> connascence = Arrays.asList(
+                "...~~~~.........~~~...........",
+                "...~~~~.......................",
+                "...~~~........................",
+                "..............................",
+                ".............#####............",
+                ".............#___#...........~",
+                ".............#___#..........~~",
+                ".............##_##.........~~~",
+                ".................~~........~~~",
+                "................~~~~.......~~~",
+                ".............~~~~~~~........~~",
+                "......~.....~~~~~~~~.........~",
+                ".....~~~...~~~~~~~~~..........",
+                ".....~~~~~~~~~~~~~~~~........~",
+                ".....~~~~~~~~~~~~~~~~~~~....~~");
+
+        List<String> staticFactory = Arrays.asList(
+                ".......",
+                ".#####.",
+                ".#___#.",
+                ".#___#.",
+                ".##_##.",
+                ".......",
+                ".......",
+                ".......",
+                ".......",
+                ".......");
+
+        // Maps
+        GameMap gameMap = new GameMap(groundFactory, polymorphia);
+        
+        GameMap connascenceMap = new GameMap(groundFactory, connascence);
+        GameMap staticFactoryMap = new GameMap(groundFactory, staticFactory);
+
         world.addGameMap(gameMap);
+        world.addGameMap(connascenceMap);
+        world.addGameMap(staticFactoryMap);
 
         for (String line : FancyMessage.TITLE.split("\n")) {
             new Display().println(line);
