@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.ComputerTerminalMaps;
-import game.TravelMapAction;
+import game.actions.TravelMapAction;
 import game.actions.CreateItemAction;
 import game.printables.PurchasableItem;
 
@@ -39,12 +39,6 @@ public class ComputerTerminal extends Ground{
 
     public void addTavelMaps(ComputerTerminalMaps map){ maps.add(map);};
 
-    // Don't really need this can be removed
-    public Action getCreateActionPrintableConsume(PurchasableItem item) {
-        return new CreateItemAction(item);
-    }
-
-
     /**
      * Creates CreateItemAction action returns a list of print action on the Computer Terminal
      * @param actor the actor that performs the action
@@ -56,12 +50,14 @@ public class ComputerTerminal extends Ground{
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = new ActionList();
         for (PurchasableItem computerTerminalCreatable: printable){
-            Action createItemAction = getCreateActionPrintableConsume(computerTerminalCreatable);
+            Action createItemAction = new CreateItemAction(computerTerminalCreatable);
             actions.add(createItemAction);
         }
         for (ComputerTerminalMaps map: maps){
-            Action teleportMapAction = new TravelMapAction(map);
-            actions.add(teleportMapAction);
+            if (!map.contains(actor)) {
+                Action teleportMapAction = new TravelMapAction(map);
+                actions.add(teleportMapAction);
+            }
         }
         return actions;
     }
