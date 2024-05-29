@@ -88,12 +88,12 @@ public class Application {
                 ".......");
 
         // Maps
-        GameMap gameMap = new GameMap(groundFactory, polymorphia);
+        ComputerTerminalMaps polymorphinaMap = new ComputerTerminalMaps(groundFactory, polymorphia, "Polymorphia");
         
-        GameMap connascenceMap = new GameMap(groundFactory, connascence);
-        GameMap staticFactoryMap = new GameMap(groundFactory, staticFactory);
+        ComputerTerminalMaps connascenceMap = new ComputerTerminalMaps(groundFactory, connascence, "Connascence");
+        ComputerTerminalMaps staticFactoryMap = new ComputerTerminalMaps(groundFactory, staticFactory, "Static Factory");
 
-        world.addGameMap(gameMap);
+        world.addGameMap(polymorphinaMap);
         world.addGameMap(connascenceMap);
         world.addGameMap(staticFactoryMap);
 
@@ -107,27 +107,27 @@ public class Application {
         }
 
         Player player = new Player("Intern", '@', 4);
-        world.addPlayer(player, gameMap.at(15, 6));
+        world.addPlayer(player, polymorphinaMap.at(15, 6));
 
         Item bolt = new LargeBolt();
-        gameMap.at(8, 8).addItem(bolt);
+        polymorphinaMap.at(8, 8).addItem(bolt);
 
         Item sheet = new MetalSheet();
-        gameMap.at(8,9).addItem(sheet);
+        polymorphinaMap.at(8,9).addItem(sheet);
 
-        gameMap.at(3,4).setGround(new InheritreeSapling());
-        gameMap.at(24,12).setGround(new Crater(new HuntsmanSpiderSpawner()));
+        polymorphinaMap.at(3,4).setGround(new InheritreeSapling());
+        polymorphinaMap.at(24,12).setGround(new Crater(new HuntsmanSpiderSpawner()));
 
         Item metalpipe = new MetalPipe();
-        gameMap.at(16,10).addItem(metalpipe);
+        polymorphinaMap.at(16,10).addItem(metalpipe);
 
         //Req2
-        gameMap.at(16, 2).setGround(new Crater(new AlienBugSpawner(player)));
-        gameMap.at(20, 7).setGround(new Crater(new SuspiciousAstronautSpawner()));
+        polymorphinaMap.at(16, 2).setGround(new Crater(new AlienBugSpawner(player)));
+        polymorphinaMap.at(20, 7).setGround(new Crater(new SuspiciousAstronautSpawner()));
 
         //Req3
-        gameMap.at(10,10).addItem(new JarOfPickles());
-        gameMap.at(20,10).addItem(new PotOfGold());
+        polymorphinaMap.at(10,10).addItem(new JarOfPickles());
+        polymorphinaMap.at(20,10).addItem(new PotOfGold());
 
         //Req4
         ComputerTerminal computerTerminal = new ComputerTerminal();
@@ -139,8 +139,13 @@ public class Application {
         computerTerminal.addPrintable(dragonSlayerSword);
         computerTerminal.addPrintable(toiletPaperRoll);
         computerTerminal.addPrintable(theseus);
-        gameMap.at(14,6).setGround(computerTerminal);
+        polymorphinaMap.at(14,6).setGround(computerTerminal);
         player.addBalance(1000);
+
+        // Add maps to computer terminal
+        computerTerminal.addTavelMaps(polymorphinaMap);
+        computerTerminal.addTavelMaps(connascenceMap);
+        computerTerminal.addTavelMaps(staticFactoryMap);
 
 
         world.run();

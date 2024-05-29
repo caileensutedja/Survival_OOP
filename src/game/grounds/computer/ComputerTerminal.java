@@ -5,18 +5,22 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.ComputerTerminalMaps;
+import game.TravelMapAction;
 import game.actions.CreateItemAction;
 import game.printables.PurchasableItem;
 
 import java.util.ArrayList;
 
 /**
- * ComputerTerminal class that extends Ground and implements ComputerTerminalCreatable
+ * ComputerTerminal class that extends Ground and
  * Adds purchaseableItems into the list and then returning a list of actions.
  */
 public class ComputerTerminal extends Ground{
 
     private ArrayList<PurchasableItem> printable = new ArrayList<>();
+
+    private ArrayList<ComputerTerminalMaps> maps = new ArrayList<>();
 
     /**
      * Constructor.
@@ -33,6 +37,9 @@ public class ComputerTerminal extends Ground{
         printable.add(computerCreatable);
     }
 
+    public void addTavelMaps(ComputerTerminalMaps map){ maps.add(map);};
+
+    // Don't really need this can be removed
     public Action getCreateActionPrintableConsume(PurchasableItem item) {
         return new CreateItemAction(item);
     }
@@ -42,7 +49,7 @@ public class ComputerTerminal extends Ground{
      * Creates CreateItemAction action returns a list of print action on the Computer Terminal
      * @param actor the actor that performs the action
      * @param location location of the actor
-     * @param direction string representation of the positon
+     * @param direction string representation of the position
      * @return a print action
      */
     @Override
@@ -51,6 +58,10 @@ public class ComputerTerminal extends Ground{
         for (PurchasableItem computerTerminalCreatable: printable){
             Action createItemAction = getCreateActionPrintableConsume(computerTerminalCreatable);
             actions.add(createItemAction);
+        }
+        for (ComputerTerminalMaps map: maps){
+            Action teleportMapAction = new TravelMapAction(map);
+            actions.add(teleportMapAction);
         }
         return actions;
     }
