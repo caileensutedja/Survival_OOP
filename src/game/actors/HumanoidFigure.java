@@ -27,7 +27,7 @@ public class HumanoidFigure extends Actor {
         ActionList actions = new ActionList();
         // Add sell actions for each sellable item the other actor is carrying
         for (Item item : otherActor.getItemInventory()) {
-            if (item instanceof SellableItem) {
+            if (item.hasCapability(Status.SELLABLE_ITEM)){
                 actions.add(new SellItemAction((SellableItem) item));
             }
         }

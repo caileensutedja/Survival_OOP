@@ -1,8 +1,5 @@
 package game;
 
-import edu.monash.fit2099.engine.actors.Actor;
-import java.util.Random;
-
 /**
  * Interface for items that can be sold, determining sale success and managing sale price adjustments.
  */
