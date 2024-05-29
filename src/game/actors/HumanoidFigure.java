@@ -1,6 +1,11 @@
 package game.actors;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
+import game.SellableItem;
+import game.actions.SellItemAction;
 
 public class HumanoidFigure extends Actor {
     public HumanoidFigure()
@@ -16,5 +21,16 @@ public class HumanoidFigure extends Actor {
     @Override
     public boolean isConscious() {
         return true;
+    }
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = new ActionList();
+        // Add sell actions for each sellable item the other actor is carrying
+        for (Item item : otherActor.getItemInventory()) {
+            if (item instanceof SellableItem) {
+                actions.add(new SellItemAction((SellableItem) item));
+            }
+        }
+        return actions;
     }
 }
