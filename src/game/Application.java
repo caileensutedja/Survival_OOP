@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.actors.HumanoidFigure;
 import game.actors.Player;
 import game.grounds.*;
 import game.grounds.computer.ComputerTerminal;
@@ -103,6 +104,8 @@ public class Application {
         computerTerminal.addPrintable(toiletPaperRoll);
         gameMap.at(14,6).setGround(computerTerminal);
         player.addBalance(1000);
+        HumanoidFigure humanoid = new HumanoidFigure();
+        gameMap.at(15, 15).addActor(humanoid);
 
 
         world.run();
