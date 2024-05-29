@@ -1,12 +1,16 @@
 package game.items.foods;
 
+import game.SellableItem;
+import game.actors.Status;
+
 /**
  * LargeFruit object
  *
  * Created by:
  * @author kylepatocs
  */
-public class LargeFruit extends Food {
+public class LargeFruit extends Food implements SellableItem {
+    private final int PRICE = 30;
     /**
      * Default Constructor
      */
@@ -24,5 +28,16 @@ public class LargeFruit extends Food {
      */
     public LargeFruit(String name, char displayChar, boolean portability, int healthRestore, boolean consumable) {
         super(name, displayChar, portability, healthRestore);
+        this.addCapability(Status.SELLABLE_ITEM);
+    }
+
+    @Override
+    public String getItemName() {
+        return "Large Fruit";
+    }
+
+    @Override
+    public int getSalePrice() {
+        return PRICE;
     }
 }

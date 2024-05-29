@@ -1,7 +1,10 @@
 package game.items.scraps;
 
 import edu.monash.fit2099.engine.weapons.WeaponItem;
+import game.SellableItem;
 import game.actors.Status;
+
+//import static game.SellableItem.random;
 
 /**
  * Metal Pipe Object
@@ -9,7 +12,9 @@ import game.actors.Status;
  * Created by:
  * @author kylepatocs
  */
-public class MetalPipe extends WeaponItem {
+public class MetalPipe extends WeaponItem implements SellableItem {
+    private static final int PRICE = 35;
+
     /**
      * Default Constructor
      */
@@ -29,10 +34,20 @@ public class MetalPipe extends WeaponItem {
      */
     public MetalPipe(String name, char displayChar, int damage, String verb, int hitRate, boolean ableToUseAsWeapon) {
         super(name, displayChar, damage, verb, hitRate);
+        this.addCapability(Status.SELLABLE_ITEM);
         if (ableToUseAsWeapon = true) {
             this.addCapability(Status.ATTACK_ENEMY);
         }
+    }
 
+    @Override
+    public String getItemName() {
+        return "Metal Pipe";
+    }
+
+    @Override
+    public int getSalePrice(){
+        return PRICE;
     }
 
 }
