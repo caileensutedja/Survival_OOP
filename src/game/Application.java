@@ -102,10 +102,12 @@ public class Application {
         computerTerminal.addPrintable(energyDrink);
         computerTerminal.addPrintable(dragonSlayerSword);
         computerTerminal.addPrintable(toiletPaperRoll);
-        gameMap.at(14,6).setGround(computerTerminal);
+        gameMap.at(16,6).setGround(computerTerminal);
         player.addBalance(1000);
+
+        //A3-REQ2
         HumanoidFigure humanoid = new HumanoidFigure();
-        gameMap.at(15, 15).addActor(humanoid);
+        gameMap.at(14, 6).addActor(humanoid);
 
 
         world.run();
