@@ -16,13 +16,8 @@ public class SellItemAction extends Action
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        // The item handles all logic, including price adjustments and special effects
-//        if (item.attemptSale(actor)) {
         actor.removeItemFromInventory((Item) item);
         return actor + " sold " + item.getItemName() + " for " + item.getSalePrice() + " credits.";
-//        } else {
-//            return "Failed to sell " + item.getItemName() + ".";
-//        }
     }
 
     @Override
