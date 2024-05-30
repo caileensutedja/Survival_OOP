@@ -37,6 +37,10 @@ public class ComputerTerminal extends Ground{
         printable.add(computerCreatable);
     }
 
+    /**
+     * Add computerTerminalMaps into the list
+     * @param map An map that the actor can be travel to
+     */
     public void addTavelMaps(ComputerTerminalMaps map){ maps.add(map);};
 
     /**

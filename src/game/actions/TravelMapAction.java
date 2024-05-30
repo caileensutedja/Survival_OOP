@@ -6,16 +6,29 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.maps.ComputerTerminalMaps;
 
+/**
+ * TravelMapAction class the extends Action class.
+ * A class that is responsible for teleporting the actor to other map within the spaceship
+ */
 public class TravelMapAction extends Action {
 
     private ComputerTerminalMaps map;
-
     private final char spaceShipWall = '#';
 
+    /**
+     * Default Constructor
+     * @param map map that the user can travel to
+     */
     public TravelMapAction(ComputerTerminalMaps map){
         this.map = map;
     }
 
+    /**
+     * Find the absolute location where the player is located within the spaceship
+     * @param actor actor to be transported
+     * @param map map that the actor currently on
+     * @return A location that indicates the location reference base on spaceship
+     */
     public Location findLocationCurrentMap(Actor actor, GameMap map){
         Location actorLocation= map.locationOf(actor);
 
@@ -35,6 +48,13 @@ public class TravelMapAction extends Action {
         return null;
     }
 
+    /**
+     * Adds the player to the new location based on the location reference
+     * @param actor - actor to be moved
+     * @param map - new map that actor should be added to
+     * @param location - refernece location
+     * @return A string that represents the new location within the newmap
+     */
     public String addPlayerToNewMap(Actor actor, GameMap map, Location location){
 
         for (int x = this.map.getXRange().min(); x < this.map.getXRange().max(); x++) {

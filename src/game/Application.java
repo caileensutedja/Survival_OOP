@@ -10,7 +10,7 @@ import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
 import game.grounds.*;
 import game.grounds.computer.ComputerTerminal;
-import game.items.Theseus;
+import game.printables.Theseus;
 import game.items.foods.JarOfPickles;
 import game.items.scraps.LargeBolt;
 import game.items.scraps.MetalPipe;
