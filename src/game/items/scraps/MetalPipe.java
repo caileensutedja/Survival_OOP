@@ -1,8 +1,9 @@
 package game.items.scraps;
 
+import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
-import game.SellableItem;
 import game.actors.Status;
+import game.printables.PurchasableItem;
 
 //import static game.SellableItem.random;
 
@@ -12,8 +13,10 @@ import game.actors.Status;
  * Created by:
  * @author kylepatocs
  */
-public class MetalPipe extends WeaponItem implements SellableItem {
+public class MetalPipe extends WeaponItem implements PurchasableItem
+{
     private static final int PRICE = 35;
+    private int price;
 
     /**
      * Default Constructor
@@ -21,6 +24,7 @@ public class MetalPipe extends WeaponItem implements SellableItem {
     public MetalPipe() {
         super("Metal Pipe", '!', 1, "with metal pipe hits", 20);
         this.addCapability(Status.ATTACK_ENEMY);
+        this.price = PRICE;
     }
 
     /***
@@ -46,8 +50,21 @@ public class MetalPipe extends WeaponItem implements SellableItem {
     }
 
     @Override
-    public int getSalePrice(){
+    public int getPrice(){
         return PRICE;
+    }
+    @Override
+    public boolean attemptPurchase(Actor target) {
+        target.deductBalance(this.price);
+        target.addItemToInventory(this);
+        return true;
+    }
+    @Override
+    public int getProbability() {
+        return 0;
+    }
+    @Override
+    public void setBackOriginalPrice() {
     }
 
 }

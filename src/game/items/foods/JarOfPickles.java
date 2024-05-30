@@ -3,9 +3,9 @@ package game.items.foods;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import game.SellableItem;
 import game.actions.ConsumeItemAction;
 import game.actors.Status;
+import game.printables.PurchasableItem;
 
 import java.util.Random;
 
@@ -19,12 +19,14 @@ import static game.spawners.Spawnable.random;
  * Modified By:
  * @author kylepatocs
  */
-public class JarOfPickles extends Food implements SellableItem{
+public class JarOfPickles extends Food implements PurchasableItem
+{
 
     private static int CHANCE = 50;
     private final int PRICE = 25;
     private static final int DOUBLE_PRICE = 50;
     private static final double DISCOUNT_PROBABILITY = 0.5;
+    private int price;
 
     /**
      * Constructor class for Jar of pickles.
@@ -33,6 +35,7 @@ public class JarOfPickles extends Food implements SellableItem{
         super("Jar of Pickles", 'n', true, 1);
         this.addCapability(Status.POTENTIALLY_EXPIRED);
         this.addCapability(Status.SELLABLE_ITEM);
+        this.price = PRICE;
     }
 
     /**
@@ -60,9 +63,22 @@ public class JarOfPickles extends Food implements SellableItem{
     }
 
     @Override
-    public int getSalePrice() {
+    public int getPrice() {
         Random random = new Random();
         return random.nextDouble() < DISCOUNT_PROBABILITY ? DOUBLE_PRICE : PRICE;
+    }
+    @Override
+    public boolean attemptPurchase(Actor target) {
+        target.deductBalance(this.price);
+        target.addItemToInventory(this);
+        return true;
+    }
+    @Override
+    public int getProbability() {
+        return 0;
+    }
+    @Override
+    public void setBackOriginalPrice() {
     }
 
 }
