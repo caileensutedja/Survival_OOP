@@ -1,11 +1,12 @@
 package game.actors;
 
+import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.SellableItem;
 import game.actions.SellItemAction;
+import game.printables.PurchasableItem;
 
 public class HumanoidFigure extends Actor {
     public HumanoidFigure()
@@ -28,9 +29,14 @@ public class HumanoidFigure extends Actor {
         // Add sell actions for each sellable item the other actor is carrying
         for (Item item : otherActor.getItemInventory()) {
             if (item.hasCapability(Status.SELLABLE_ITEM)){
-                actions.add(new SellItemAction((SellableItem) item));
+                actions.add(new SellItemAction((PurchasableItem) item));
             }
         }
         return actions;
+    }
+    @Override
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, edu.monash.fit2099.engine.displays.Display display) {
+        // HumanoidFigure does nothing in its turn.
+        return null;
     }
 }
