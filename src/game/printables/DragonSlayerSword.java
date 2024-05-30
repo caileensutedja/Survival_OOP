@@ -4,14 +4,14 @@ import edu.monash.fit2099.engine.weapons.WeaponItem;
 import game.actors.Status;
 
 /**
- * DragonSlayerSword concrete class that inherits PrintableWeaponItem
+ * DragonSlayerSword concrete class that inherits WeaponItem and implements PurchasableItem
  * @author Kaihong Zheng
  */
 public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
     public static final String NAME = "Dragon Slayer Sword";
-
     private int price;
     private int probability;
+    public static final int ORIGINAL_PRICE  = 100;
 
     /**
      * Default constructor
@@ -44,6 +44,13 @@ public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
         this.probability = probability;
     }
 
+    /**
+     * Checks weather special event has occurred caused by the probability
+     * and preform the relative action to the prices. Then add the
+     * item to inventory and deduct the price if conditions are meet
+     * @param target - actor preforming the action
+     * @return -boolean weather it was successful or not
+     */
     @Override
     public boolean attemptPurchase(Actor target) {
         if( random.nextInt(0,100) <= this.getProbability()){
@@ -55,18 +62,38 @@ public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
         return true;
     }
 
+    /**
+     * Getter for name of the item
+     * @return String name of the item
+     */
     @Override
     public String getItemName() {
         return NAME;
     }
 
+    /**
+     * Price of the item
+     * @return integer representation of  the price
+     */
     @Override
     public int getPrice() {
         return this.price;
     }
 
+    /**
+     * Getter for the probability of special event on the price
+     * @return integer of probability of special event on the price
+     */
     @Override
     public int getProbability() {
         return this.probability;
+    }
+
+    /**
+     * Setter to set back to the default price of item
+     */
+    @Override
+    public void setBackOriginalPrice() {
+        this.price = ORIGINAL_PRICE;
     }
 }
