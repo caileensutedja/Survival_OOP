@@ -12,6 +12,8 @@ import game.printables.PurchasableItem;
  *
  * Created by:
  * @author kylepatocs
+ * Modified By:
+ * @author callistacleine
  */
 public class MetalPipe extends WeaponItem implements PurchasableItem
 {
@@ -44,25 +46,46 @@ public class MetalPipe extends WeaponItem implements PurchasableItem
         }
     }
 
+    /**
+     * Getter for name of the item
+     * @return String name of the item
+     */
     @Override
     public String getItemName() {
         return "Metal Pipe";
     }
 
+    /**
+     * Price of the item
+     * @return integer representation of  the price
+     */
     @Override
     public int getPrice(){
         return PRICE;
     }
+    /**
+     * Deducts the credit from the actor and output weather special conditions
+     * are being made to the prices.
+     * @param target - actor preforming the action
+     * @return boolean represent weather it was successful or not
+     */
     @Override
     public boolean attemptPurchase(Actor target) {
         target.deductBalance(this.price);
         target.addItemToInventory(this);
         return true;
     }
+    /**
+     * Getter for the probability of special event on the price
+     * @return integer of probability of special event on the price
+     */
     @Override
     public int getProbability() {
         return 0;
     }
+    /**
+     * Setter to set back to the default price of item
+     */
     @Override
     public void setBackOriginalPrice() {
     }

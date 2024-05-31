@@ -11,6 +11,8 @@ import java.util.Random;
  *
  * Created By:
  * @author kylepatocs
+ * Modified By:
+ * @author callistacleine
  */
 public class MetalSheet extends Scrap implements PurchasableItem
 {
@@ -37,6 +39,10 @@ public class MetalSheet extends Scrap implements PurchasableItem
         this.price = PRICE;
     }
 
+    /**
+     * Getter for name of the item
+     * @return String name of the item
+     */
     @Override
     public String getItemName() {
         return "Metal Sheet";
@@ -46,16 +52,29 @@ public class MetalSheet extends Scrap implements PurchasableItem
         Random random = new Random();
         return random.nextDouble() < DISCOUNT_PROBABILITY ? DISCOUNT_PRICE : PRICE;
     }
+    /**
+     * Deducts the credit from the actor and output weather special conditions
+     * are being made to the prices.
+     * @param target - actor preforming the action
+     * @return boolean represent weather it was successful or not
+     */
     @Override
     public boolean attemptPurchase(Actor target) {
         target.deductBalance(this.price);
         target.addItemToInventory(this);
         return true;
     }
+    /**
+     * Getter for the probability of special event on the price
+     * @return integer of probability of special event on the price
+     */
     @Override
     public int getProbability() {
         return 0;
     }
+    /**
+     * Setter to set back to the default price of item
+     */
     @Override
     public void setBackOriginalPrice() {
     }
