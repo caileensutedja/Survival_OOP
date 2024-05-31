@@ -90,13 +90,8 @@ public class Application {
 
         // Maps
         ComputerTerminalMaps polymorphinaMap = new ComputerTerminalMaps(groundFactory, polymorphia, "Polymorphia");
-        
         ComputerTerminalMaps connascenceMap = new ComputerTerminalMaps(groundFactory, connascence, "Connascence");
         ComputerTerminalMaps staticFactoryMap = new ComputerTerminalMaps(groundFactory, staticFactory, "Static Factory");
-
-        world.addGameMap(polymorphinaMap);
-        world.addGameMap(connascenceMap);
-        world.addGameMap(staticFactoryMap);
 
         for (String line : FancyMessage.TITLE.split("\n")) {
             new Display().println(line);
@@ -106,6 +101,11 @@ public class Application {
                 exception.printStackTrace();
             }
         }
+        world.addGameMap(polymorphinaMap);
+        world.addGameMap(connascenceMap);
+        world.addGameMap(staticFactoryMap);
+
+
 
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, polymorphinaMap.at(15, 6));
@@ -144,9 +144,9 @@ public class Application {
         player.addBalance(1000);
 
         // Add maps to computer terminal
-        computerTerminal.addTavelMaps(polymorphinaMap);
-        computerTerminal.addTavelMaps(connascenceMap);
-        computerTerminal.addTavelMaps(staticFactoryMap);
+        computerTerminal.addTravelMaps(polymorphinaMap);
+        computerTerminal.addTravelMaps(connascenceMap);
+        computerTerminal.addTravelMaps(staticFactoryMap);
 
         //Add computer terminal to new maps
         connascenceMap.at(14,6).setGround(computerTerminal);

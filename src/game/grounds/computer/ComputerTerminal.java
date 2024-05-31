@@ -41,7 +41,7 @@ public class ComputerTerminal extends Ground{
      * Add computerTerminalMaps into the list
      * @param map An map that the actor can be travel to
      */
-    public void addTavelMaps(ComputerTerminalMaps map){ maps.add(map);};
+    public void addTravelMaps(ComputerTerminalMaps map){ maps.add(map);};
 
     /**
      * Creates CreateItemAction action returns a list of print action on the Computer Terminal
