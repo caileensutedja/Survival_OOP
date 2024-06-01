@@ -102,8 +102,8 @@ public class AIDevice extends Item implements PurchasableItem {
     @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actions = new ActionList();
-        Action consumeItemAction = new ListenAction(this);
-        actions.add(consumeItemAction);
+        Action listenAction = new ListenAction(this);
+        actions.add(listenAction);
         return actions;
     }
 }
