@@ -16,7 +16,7 @@ public class Astley extends Item implements PurchasableItem
 
     public Astley(String name, char displayChar, boolean portable, int price)
     {
-        super(name, displayChar, portable);//may add something later
+        super(name, displayChar, portable);
         this.price = price;
         this.tickSinceLastPayment = 0;
     }
@@ -62,5 +62,20 @@ public class Astley extends Item implements PurchasableItem
 
     }
 
+    @Override
+    public void tick(Location currentLocation, Actor actor)
+    {
+        if (actor.getItemInventory().contains(this)){
+            tickSinceLastPayment++;
+            if (tickSinceLastPayment >= 5){
+                if(actor.getBalance() > 0){
+                    actor.deductBalance(1);
+                    tickSinceLastPayment = 0;
+                }else {
+                    System.out.println("not enough credit");
+                }
+            }
 
+        }
+    }
 }
