@@ -18,7 +18,6 @@ import game.printables.PurchasableItem;
 public class MetalPipe extends WeaponItem implements PurchasableItem
 {
     private static final int PRICE = 35;
-    private int price;
 
     /**
      * Default Constructor
@@ -26,7 +25,6 @@ public class MetalPipe extends WeaponItem implements PurchasableItem
     public MetalPipe() {
         super("Metal Pipe", '!', 1, "with metal pipe hits", 20);
         this.addCapability(Status.ATTACK_ENEMY);
-        this.price = PRICE;
     }
 
     /***
@@ -71,7 +69,7 @@ public class MetalPipe extends WeaponItem implements PurchasableItem
      */
     @Override
     public boolean attemptPurchase(Actor target) {
-        target.deductBalance(this.price);
+        target.deductBalance(PRICE);
         target.addItemToInventory(this);
         return true;
     }

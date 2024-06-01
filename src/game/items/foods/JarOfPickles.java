@@ -27,7 +27,6 @@ public class JarOfPickles extends Food implements PurchasableItem
     private final int PRICE = 25;
     private static final int DOUBLE_PRICE = 50;
     private static final double DISCOUNT_PROBABILITY = 0.5;
-    private int price;
 
     /**
      * Constructor class for Jar of pickles.
@@ -36,7 +35,6 @@ public class JarOfPickles extends Food implements PurchasableItem
         super("Jar of Pickles", 'n', true, 1);
         this.addCapability(Status.POTENTIALLY_EXPIRED);
         this.addCapability(Status.SELLABLE_ITEM);
-        this.price = PRICE;
     }
 
     /**
@@ -84,7 +82,7 @@ public class JarOfPickles extends Food implements PurchasableItem
      */
     @Override
     public boolean attemptPurchase(Actor target) {
-        target.deductBalance(this.price);
+        target.deductBalance(PRICE);
         target.addItemToInventory(this);
         return true;
     }

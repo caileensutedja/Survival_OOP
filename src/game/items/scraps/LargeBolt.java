@@ -13,7 +13,6 @@ import game.printables.PurchasableItem;
 public class LargeBolt extends Scrap implements PurchasableItem
 {
     private final int PRICE = 25;
-    private int price;
 
     /**
      * Default Constructor
@@ -22,7 +21,6 @@ public class LargeBolt extends Scrap implements PurchasableItem
     {
         super("Large Bolt", '+', true);
         this.addCapability(Status.SELLABLE_ITEM);
-        this.price = PRICE;
     }
 
     /***
@@ -62,7 +60,7 @@ public class LargeBolt extends Scrap implements PurchasableItem
      */
     @Override
     public boolean attemptPurchase(Actor target) {
-        target.deductBalance(this.price);
+        target.deductBalance(PRICE);
         target.addItemToInventory(this);
         return true;
     }

@@ -19,7 +19,6 @@ public class MetalSheet extends Scrap implements PurchasableItem
     private final int PRICE = 20;
     private static final int DISCOUNT_PRICE = 10;
     private static final double DISCOUNT_PROBABILITY = 0.6;
-    private int price;
     /**
      * Default Constructor
      */
@@ -36,7 +35,6 @@ public class MetalSheet extends Scrap implements PurchasableItem
     public MetalSheet(String name, char displayChar, boolean portable) {
         super(name, displayChar, portable);
         this.addCapability(Status.SELLABLE_ITEM);
-        this.price = PRICE;
     }
 
     /**
@@ -60,7 +58,7 @@ public class MetalSheet extends Scrap implements PurchasableItem
      */
     @Override
     public boolean attemptPurchase(Actor target) {
-        target.deductBalance(this.price);
+        target.deductBalance(PRICE);
         target.addItemToInventory(this);
         return true;
     }

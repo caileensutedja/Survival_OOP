@@ -15,7 +15,6 @@ import game.printables.PurchasableItem;
 public class LargeFruit extends Food implements PurchasableItem
 {
     private final int PRICE = 30;
-    private int price;
     /**
      * Default Constructor
      */
@@ -34,7 +33,6 @@ public class LargeFruit extends Food implements PurchasableItem
     public LargeFruit(String name, char displayChar, boolean portability, int healthRestore, boolean consumable) {
         super(name, displayChar, portability, healthRestore);
         this.addCapability(Status.SELLABLE_ITEM);
-        this.price = PRICE;
     }
 
     /**
@@ -62,7 +60,7 @@ public class LargeFruit extends Food implements PurchasableItem
      */
     @Override
     public boolean attemptPurchase(Actor target) {
-        target.deductBalance(this.price);
+        target.deductBalance(PRICE);
         target.addItemToInventory(this);
         return true;
     }

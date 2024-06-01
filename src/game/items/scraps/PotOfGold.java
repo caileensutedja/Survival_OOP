@@ -22,7 +22,6 @@ public class PotOfGold extends Scrap implements PurchasableItem
     private static int CREDIT = 10;
     private final int PRICE = 500;
     private static final double DISCOUNT_PROBABILITY = 0.25;
-    private int price;
 
     /**
      * Constructor for Pot of Gold.
@@ -30,7 +29,6 @@ public class PotOfGold extends Scrap implements PurchasableItem
     public PotOfGold() {
         super("Pot of Gold", '$', true);
         this.addCapability(Status.SELLABLE_ITEM);
-        this.price = PRICE;
     }
 
     /**
@@ -70,7 +68,7 @@ public class PotOfGold extends Scrap implements PurchasableItem
      */
     @Override
     public boolean attemptPurchase(Actor target) {
-        target.deductBalance(this.price);
+        target.deductBalance(PRICE);
         target.addItemToInventory(this);
         return true;
     }
