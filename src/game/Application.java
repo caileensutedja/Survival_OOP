@@ -95,7 +95,7 @@ public class Application {
         PurchasableItem energyDrink = new EnergyDrink();
         PurchasableItem dragonSlayerSword = new DragonSlayerSword();
         PurchasableItem toiletPaperRoll = new ToiletPaperRoll();
-        PurchasableItem aiDevice = new Astley();
+        PurchasableItem aiDevice = new AIDevice();
         computerTerminal.addPrintable(energyDrink);
         computerTerminal.addPrintable(dragonSlayerSword);
         computerTerminal.addPrintable(toiletPaperRoll);

@@ -67,7 +67,4 @@ public class Player extends Actor {
     public IntrinsicWeapon getIntrinsicWeapon() {
         return new IntrinsicWeapon(playerBaseDamage, playerAttackVerb, playerHitRate);
     }
-
-
-
 }
