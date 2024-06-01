@@ -1,6 +1,7 @@
 package game.printables;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import game.actors.Status;
 
@@ -11,7 +12,7 @@ public class ToiletPaperRoll extends Item implements PurchasableItem{
 
     public static final String NAME = "Toilet Paper Roll";
     public static final int OVER_SUPPLY_PRICE = 1;
-    public static final int ORIGINAL_PRICE  = 5;
+    public static final int ORIGINAL_PRICE  = 1;
     private int price;
     private int probability;
 
@@ -50,6 +51,13 @@ public class ToiletPaperRoll extends Item implements PurchasableItem{
      */
     @Override
     public boolean attemptPurchase(Actor target) {
+        if (random.nextInt(100) < 50) {
+            target.hurt(target.getAttribute(BaseActorAttributes.HEALTH));
+            return false;
+        }
+        target.addBalance(price);
+        target.removeItemFromInventory(new ToiletPaperRoll());
+
         if (random.nextInt(100) <= this.getProbability()) {
             this.setPrice(OVER_SUPPLY_PRICE);
         }
