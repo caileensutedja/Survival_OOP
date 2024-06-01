@@ -17,10 +17,7 @@ import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
 import game.grounds.trees.InheritreeSapling;
 import game.items.scraps.PotOfGold;
-import game.printables.DragonSlayerSword;
-import game.printables.EnergyDrink;
-import game.printables.PurchasableItem;
-import game.printables.ToiletPaperRoll;
+import game.printables.*;
 import game.spawners.AlienBugSpawner;
 import game.spawners.HuntsmanSpiderSpawner;
 import game.spawners.SuspiciousAstronautSpawner;
@@ -98,9 +95,11 @@ public class Application {
         PurchasableItem energyDrink = new EnergyDrink();
         PurchasableItem dragonSlayerSword = new DragonSlayerSword();
         PurchasableItem toiletPaperRoll = new ToiletPaperRoll();
+        PurchasableItem aiDevice = new Astley();
         computerTerminal.addPrintable(energyDrink);
         computerTerminal.addPrintable(dragonSlayerSword);
         computerTerminal.addPrintable(toiletPaperRoll);
+        computerTerminal.addPrintable(aiDevice);
         gameMap.at(14,6).setGround(computerTerminal);
         player.addBalance(1000);
 
