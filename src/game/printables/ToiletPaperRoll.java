@@ -2,11 +2,12 @@ package game.printables;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import game.actors.Status;
 
 /**
  * ToiletPaperRoll class that inherits Item and implements PurchasableItem
  */
-public class ToiletPaperRoll extends Item implements PurchasableItem {
+public class ToiletPaperRoll extends Item implements PurchasableItem{
 
     public static final String NAME = "Toilet Paper Roll";
     public static final int OVER_SUPPLY_PRICE = 1;
@@ -21,6 +22,7 @@ public class ToiletPaperRoll extends Item implements PurchasableItem {
         super(NAME, 's' , true);
         this.probability = 75;
         this.price = ORIGINAL_PRICE;
+        this.addCapability(Status.SELLABLE_ITEM);
     }
 
 
@@ -98,5 +100,4 @@ public class ToiletPaperRoll extends Item implements PurchasableItem {
     public void setBackOriginalPrice() {
         this.price = ORIGINAL_PRICE;
     }
-
 }
