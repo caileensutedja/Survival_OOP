@@ -20,6 +20,7 @@ public class LargeFruit extends Food implements PurchasableItem
      */
     public LargeFruit() {
         super("Large Fruit", 'O', true, 2);
+        this.addCapability(Status.SELLABLE_ITEM);
     }
 
     /**
