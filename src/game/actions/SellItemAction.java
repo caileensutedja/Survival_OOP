@@ -32,7 +32,7 @@ public class SellItemAction extends Action
      * and the sale price added to the actor's balance.
      */
     public String execute(Actor actor, GameMap map) {
-        if (item.attemptSell(actor)) {
+        if (item.attemptSell(actor, map)) {
             int salePrice = item.getPrice();
             actor.addBalance(salePrice);
             actor.removeItemFromInventory((Item) item);
