@@ -24,6 +24,7 @@ public class MetalSheet extends Scrap implements PurchasableItem
      */
     public MetalSheet() {
         super("Metal Sheet", '%', true);
+        this.addCapability(Status.SELLABLE_ITEM);
     }
 
     /***
@@ -58,7 +59,6 @@ public class MetalSheet extends Scrap implements PurchasableItem
      */
     @Override
     public boolean attemptPurchase(Actor target) {
-        target.deductBalance(PRICE);
         target.addItemToInventory(this);
         return true;
     }
@@ -69,7 +69,6 @@ public class MetalSheet extends Scrap implements PurchasableItem
      */
     @Override
     public boolean attemptSell (Actor target){
-        target.addBalance(PRICE);
         target.removeItemFromInventory(this);
         return true;
     }
