@@ -21,6 +21,13 @@ public interface PurchasableItem {
     boolean attemptPurchase(Actor target);
 
     /**
+     * Adds the credit to the actor
+     * @param target - actor preforming the action
+     * @return boolean represent whether it was successful or not
+     */
+    boolean attemptSell(Actor target);
+
+    /**
      * Getter for name of the item
      * @return String name of the item
      */
