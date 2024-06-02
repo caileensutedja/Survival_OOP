@@ -119,6 +119,7 @@ public class Application {
 
         List<InheritreeGrowthStages> growthStages = new ArrayList<>();
         growthStages.add(InheritreeGrowthStages.SAPLING);
+        growthStages.add(InheritreeGrowthStages.YOUNG);
         growthStages.add(InheritreeGrowthStages.MATURE);
         polymorphinaMap.at(3,4).setGround(new InheritreeSprout(growthStages));
         polymorphinaMap.at(24,12).setGround(new Crater(new HuntsmanSpiderSpawner()));

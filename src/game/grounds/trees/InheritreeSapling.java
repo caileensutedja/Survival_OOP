@@ -17,7 +17,7 @@ import java.util.List;
 public class InheritreeSapling extends Inheritree{
     private final int spawnOdds = 30;
     private final char displayCharacter = 't';
-    private int evolutionAge = 5;
+    private int evolutionAge = 6;
 
     /**
      * Default Constructor

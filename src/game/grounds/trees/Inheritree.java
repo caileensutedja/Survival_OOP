@@ -70,6 +70,7 @@ public abstract class Inheritree extends Ground{
         switch (nextEvolution) {
             case SPROUT -> location.setGround(new InheritreeSprout(growthStages));
             case SAPLING -> location.setGround(new InheritreeSapling(growthStages));
+            case YOUNG -> location.setGround(new InheritreeYoung(growthStages));
             case MATURE -> location.setGround(new InheritreeMature());
         }
         age = 0;
