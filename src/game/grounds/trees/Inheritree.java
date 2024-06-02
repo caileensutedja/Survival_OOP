@@ -33,6 +33,11 @@ public abstract class Inheritree extends Ground{
         this.growthStages = growthStages;
     }
 
+    public Inheritree(char displayChar, List<InheritreeGrowthStages> growthStages) {
+        super(displayChar);
+        this.growthStages = growthStages;
+    }
+
     /**
      * The status of the tree at every game turn
      * @param location The location of the Ground
@@ -61,10 +66,13 @@ public abstract class Inheritree extends Ground{
     }
 
     public void evolveTree(InheritreeGrowthStages nextEvolution, Location location) {
+        growthStages.remove(0);
         switch (nextEvolution) {
-            case SAPLING -> location.setGround(new InheritreeSapling());
+            case SPROUT -> location.setGround(new InheritreeSprout(growthStages));
+            case SAPLING -> location.setGround(new InheritreeSapling(growthStages));
             case MATURE -> location.setGround(new InheritreeMature());
         }
+        age = 0;
     }
 
     /**
@@ -74,6 +82,7 @@ public abstract class Inheritree extends Ground{
     public int getAge() {
         return age;
     }
+
 
     public List<InheritreeGrowthStages> getGrowthStages() {
         return growthStages;

@@ -55,23 +55,13 @@ public class InheritreeSapling extends Inheritree{
         super.tick(location);
         spawnSurroundingItems(location, spawnOdds, dropableItem);
         if (super.getAge() == evolutionAge) {
+            System.out.println(super.getGrowthStages());
             if (!super.getGrowthStages().isEmpty()) {
                 InheritreeGrowthStages nextEvolution = super.getGrowthStages().get(0);
                 super.evolveTree(nextEvolution, location);
             }
-
-            //inheritreeGrow(location);
         }
 
     }
 
-    /**
-     * Turns the inheritree from a sapling to a mature tree
-     * @param location
-     */
-
-    public void inheritreeGrow(Location location) {
-        location.setGround(new InheritreeMature());
-
-    }
 }

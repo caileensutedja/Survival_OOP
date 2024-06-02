@@ -11,15 +11,12 @@ import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
 import game.grounds.*;
 import game.grounds.computer.ComputerTerminal;
-import game.grounds.trees.Inheritree;
-import game.grounds.trees.InheritreeGrowthStages;
-import game.grounds.trees.InheritreeMature;
+import game.grounds.trees.*;
 import game.printables.Theseus;
 import game.items.foods.JarOfPickles;
 import game.items.scraps.LargeBolt;
 import game.items.scraps.MetalPipe;
 import game.items.scraps.MetalSheet;
-import game.grounds.trees.InheritreeSapling;
 import game.items.scraps.PotOfGold;
 import game.maps.ComputerTerminalMaps;
 import game.printables.DragonSlayerSword;
@@ -121,8 +118,9 @@ public class Application {
         polymorphinaMap.at(8,9).addItem(sheet);
 
         List<InheritreeGrowthStages> growthStages = new ArrayList<>();
+        growthStages.add(InheritreeGrowthStages.SAPLING);
         growthStages.add(InheritreeGrowthStages.MATURE);
-        polymorphinaMap.at(3,4).setGround(new InheritreeSapling(growthStages));
+        polymorphinaMap.at(3,4).setGround(new InheritreeSprout(growthStages));
         polymorphinaMap.at(24,12).setGround(new Crater(new HuntsmanSpiderSpawner()));
 
         Item metalpipe = new MetalPipe();
