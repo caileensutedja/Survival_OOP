@@ -3,6 +3,7 @@ package game.items.foods;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ConsumeItemAction;
 import game.actors.Status;
 import game.printables.PurchasableItem;
@@ -92,7 +93,7 @@ public class JarOfPickles extends Food implements PurchasableItem
      * @return boolean represent whether it was successful or not
      */
     @Override
-    public boolean attemptSell (Actor target){
+    public boolean attemptSell (Actor target,  GameMap map){
         target.removeItemFromInventory(this);
         return true;
     }

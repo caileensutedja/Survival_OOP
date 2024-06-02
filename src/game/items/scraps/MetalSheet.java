@@ -1,6 +1,7 @@
 package game.items.scraps;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actors.Status;
 import game.printables.PurchasableItem;
 
@@ -68,7 +69,7 @@ public class MetalSheet extends Scrap implements PurchasableItem
      * @return boolean represent whether it was successful or not
      */
     @Override
-    public boolean attemptSell (Actor target){
+    public boolean attemptSell (Actor target, GameMap map){
         target.removeItemFromInventory(this);
         return true;
     }
