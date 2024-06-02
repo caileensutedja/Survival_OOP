@@ -60,6 +60,13 @@ public abstract class Inheritree extends Ground{
         }
     }
 
+    public void evolveTree(InheritreeGrowthStages nextEvolution, Location location) {
+        switch (nextEvolution) {
+            case SAPLING -> location.setGround(new InheritreeSapling());
+            case MATURE -> location.setGround(new InheritreeMature());
+        }
+    }
+
     /**
      * Gets the int age of the tree
      * @return int age of tree

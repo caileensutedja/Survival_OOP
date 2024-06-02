@@ -55,7 +55,12 @@ public class InheritreeSapling extends Inheritree{
         super.tick(location);
         spawnSurroundingItems(location, spawnOdds, dropableItem);
         if (super.getAge() == evolutionAge) {
-            inheritreeGrow(location);
+            if (!super.getGrowthStages().isEmpty()) {
+                InheritreeGrowthStages nextEvolution = super.getGrowthStages().get(0);
+                super.evolveTree(nextEvolution, location);
+            }
+
+            //inheritreeGrow(location);
         }
 
     }
