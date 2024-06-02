@@ -61,6 +61,17 @@ public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
         target.addItemToInventory(new DragonSlayerSword());
         return true;
     }
+    /**
+     * Deducts the credit from the actor and output weather special conditions
+     * are being made to the prices.
+     * @param target - actor preforming the action
+     * @return boolean represent weather it was successful or not
+     */
+    @Override
+    public boolean attemptSell(Actor target) {
+        // This item cannot be sold under any circumstances.
+        return false;
+    }
 
     /**
      * Getter for name of the item
