@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ConsumeItemAction;
 import game.actors.Status;
 
@@ -104,7 +105,7 @@ public class EnergyDrink extends Item implements PurchasableItem{
      * @return boolean represent weather it was successful or not
      */
     @Override
-    public boolean attemptSell(Actor target) {
+    public boolean attemptSell(Actor target, GameMap map) {
         // This item cannot be sold under any circumstances.
         return false;
     }

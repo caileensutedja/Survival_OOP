@@ -1,5 +1,6 @@
 package game.printables;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
 import game.actors.Status;
 
@@ -70,7 +71,7 @@ public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
      * @return boolean represent weather it was successful or not
      */
     @Override
-    public boolean attemptSell(Actor target) {
+    public boolean attemptSell(Actor target, GameMap map) {
         // This item cannot be sold under any circumstances.
         return false;
     }

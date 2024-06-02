@@ -3,6 +3,7 @@ package game.printables;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.TeleportAction;
 
@@ -48,7 +49,7 @@ public class Theseus extends Item implements PurchasableItem {
      * @return boolean represent weather it was successful or not
      */
     @Override
-    public boolean attemptSell(Actor target) {
+    public boolean attemptSell(Actor target, GameMap map) {
         // This item cannot be sold under any circumstances.
         return false;
     }
