@@ -3,6 +3,7 @@ package game.printables;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actors.Status;
 
 /**
@@ -75,11 +76,12 @@ public class ToiletPaperRoll extends Item implements PurchasableItem
      * @return boolean represent whether it was successful or not
      */
     @Override
-    public boolean attemptSell(Actor target)
+    public boolean attemptSell(Actor target, GameMap map)
     {
         if (random.nextInt(100) < 50)
         {
             target.hurt(target.getAttribute(BaseActorAttributes.HEALTH));
+            target.unconscious(target, map);
             return false;
         }
         target.addBalance(price);
