@@ -79,7 +79,6 @@ public class PotOfGold extends Scrap implements PurchasableItem
      */
     @Override
     public boolean attemptSell (Actor target){
-        target.addBalance(PRICE);
         target.removeItemFromInventory(this);
         return true;
     }
