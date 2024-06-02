@@ -14,7 +14,7 @@ import java.util.List;
  * @author kylepatocs
  */
 
-public class InheritreeMature extends Inheritree{
+public class InheritreeMature extends Inheritree implements ItemSpawnable{
     private final int spawnOdds = 20;
     private final char displayCharacter = 'T';
 

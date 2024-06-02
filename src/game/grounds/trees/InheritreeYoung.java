@@ -10,7 +10,7 @@ import java.util.List;
  * Created by:
  * @author kylepatocs
  */
-public class InheritreeYoung extends Inheritree{
+public class InheritreeYoung extends Inheritree implements Evolvable{
     private final char displayCharacter = 'y';
     private int evolutionAge = 5;
 
@@ -39,10 +39,8 @@ public class InheritreeYoung extends Inheritree{
     public void tick(Location location) {
         super.tick(location);
         if (super.getAge() == evolutionAge) {
-            if (!super.getGrowthStages().isEmpty()) {
-                InheritreeGrowthStage nextEvolution = super.getGrowthStages().get(0);
-                super.evolveTree(nextEvolution, location);
-            }
+            super.setGrowthStages(evolveTree(growthStages, location));
+            super.setAge(0);
         }
     }
 

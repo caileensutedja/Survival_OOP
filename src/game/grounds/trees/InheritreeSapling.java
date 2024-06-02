@@ -14,7 +14,7 @@ import java.util.List;
  * @author kylepatocs
  */
 
-public class InheritreeSapling extends Inheritree{
+public class InheritreeSapling extends Inheritree implements ItemSpawnable, Evolvable{
     private final int spawnOdds = 30;
     private final char displayCharacter = 't';
     private int evolutionAge = 6;
@@ -55,13 +55,9 @@ public class InheritreeSapling extends Inheritree{
         super.tick(location);
         spawnSurroundingItems(location, spawnOdds, dropableItem);
         if (super.getAge() == evolutionAge) {
-            System.out.println(super.getGrowthStages());
-            if (!super.getGrowthStages().isEmpty()) {
-                InheritreeGrowthStage nextEvolution = super.getGrowthStages().get(0);
-                super.evolveTree(nextEvolution, location);
-            }
+            super.setGrowthStages(evolveTree(growthStages, location));
+            super.setAge(0);
         }
-
     }
 
 }

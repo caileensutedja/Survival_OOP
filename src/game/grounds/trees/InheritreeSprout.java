@@ -11,7 +11,7 @@ import java.util.List;
  * @author kylepatocs
  */
 
-public class InheritreeSprout extends Inheritree{
+public class InheritreeSprout extends Inheritree implements Evolvable{
 
     private final char DISPLAYCHARACTER = ',';
     private int evolutionAge = 3;
@@ -54,10 +54,8 @@ public class InheritreeSprout extends Inheritree{
     public void tick(Location location) {
         super.tick(location);
         if (super.getAge() == evolutionAge) {
-            if (!super.getGrowthStages().isEmpty()) {
-                InheritreeGrowthStage nextEvolution = super.getGrowthStages().get(0);
-                super.evolveTree(nextEvolution, location);
-            }
+            super.setGrowthStages(evolveTree(growthStages, location));
+            super.setAge(0);
         }
     }
 }

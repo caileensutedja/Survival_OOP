@@ -60,37 +60,13 @@ public abstract class Inheritree extends Ground{
     }
 
     /**
-     * Spawns items in surrounding squares
-     * @param location the location of the inheritree
-     * @param spawnOdds the odds of an item being able to be spawned around the tree
-     * @param item the item that is being spawned
-     */
-    public void spawnSurroundingItems(Location location, int spawnOdds, Item item) {
-        List<Exit> exits = location.getExits();
-        if (random.nextInt(0,100) <= spawnOdds) {
-            int randomExit = random.nextInt(0, exits.size() - 1);
-            Location spawnSquare = exits.get(randomExit).getDestination();
-            if (spawnSquare != null) {
-                spawnSquare.addItem(item);
-            }
-        }
-    }
-
-    /**
      * Evolve the tree into its next form given the designed lifecycle
      * @param nextEvolution The evolution that the tree needs to transform into.
      * @param location The positioning of the tree on the map
      */
 
     public void evolveTree(InheritreeGrowthStage nextEvolution, Location location) {
-        growthStages.remove(0);
-        switch (nextEvolution) {
-            case SPROUT -> location.setGround(new InheritreeSprout(growthStages));
-            case SAPLING -> location.setGround(new InheritreeSapling(growthStages));
-            case YOUNG -> location.setGround(new InheritreeYoung(growthStages));
-            case MATURE -> location.setGround(new InheritreeMature());
-        }
-        age = 0;
+
     }
 
     /**
@@ -99,6 +75,10 @@ public abstract class Inheritree extends Ground{
      */
     public int getAge() {
         return age;
+    }
+
+    public void setAge(int newAge) {
+        age = newAge;
     }
 
     /**
