@@ -88,5 +88,8 @@ public abstract class Inheritree extends Ground{
     public List<InheritreeGrowthStages> getGrowthStages() {
         return growthStages;
     }
+    public void setGrowthStages(List<InheritreeGrowthStages> defaultGrowthStages){
+        growthStages = defaultGrowthStages;
+    }
 
 }

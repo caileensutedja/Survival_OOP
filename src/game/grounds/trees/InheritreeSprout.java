@@ -25,6 +25,11 @@ public class InheritreeSprout extends Inheritree{
      */
     public InheritreeSprout(){
         super(',', new ArrayList<InheritreeGrowthStages>());
+        List<InheritreeGrowthStages> defaultGrowthStages = new ArrayList<InheritreeGrowthStages>();
+        defaultGrowthStages.add(InheritreeGrowthStages.SAPLING);
+        defaultGrowthStages.add(InheritreeGrowthStages.YOUNG);
+        defaultGrowthStages.add(InheritreeGrowthStages.MATURE);
+        super.setGrowthStages(defaultGrowthStages);
     }
 
     public InheritreeSprout(List<InheritreeGrowthStages> growthStages) {
