@@ -10,6 +10,8 @@ import game.actions.TeleportAction;
  * Theseus that extends item and implments PurchasbleItem
  * this item has the ability to teleport to random position within the
  * map when it is placed down on the floor where actor is standning
+ * Modified By:
+ * @author callistacleine
  */
 public class Theseus extends Item implements PurchasableItem {
 

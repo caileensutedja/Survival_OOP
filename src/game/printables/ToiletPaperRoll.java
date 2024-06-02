@@ -7,6 +7,8 @@ import game.actors.Status;
 
 /**
  * ToiletPaperRoll class that inherits Item and implements PurchasableItem
+ * Modified By:
+ * @author callistacleine
  */
 public class ToiletPaperRoll extends Item implements PurchasableItem
 {

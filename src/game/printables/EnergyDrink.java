@@ -10,6 +10,8 @@ import game.actors.Status;
 /**
  * EnergyDrink class that extends Item and implements PurchasableItem
  * @author Kaihong Zheng
+ * Modified By:
+ * @author callistacleine
  */
 public class EnergyDrink extends Item implements PurchasableItem{
 

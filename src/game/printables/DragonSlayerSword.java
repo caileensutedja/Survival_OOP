@@ -6,6 +6,8 @@ import game.actors.Status;
 /**
  * DragonSlayerSword concrete class that inherits WeaponItem and implements PurchasableItem
  * @author Kaihong Zheng
+ * Modified By:
+ * @author callistacleine
  */
 public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
     public static final String NAME = "Dragon Slayer Sword";
