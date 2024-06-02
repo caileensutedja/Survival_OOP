@@ -1,10 +1,15 @@
 package game.grounds.trees;
 
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
 
 import java.util.ArrayList;
 import java.util.List;
+/**
+ * Sprout State of the Inheritree
+ *
+ * Created by:
+ * @author kylepatocs
+ */
 
 public class InheritreeSprout extends Inheritree{
 
@@ -14,9 +19,9 @@ public class InheritreeSprout extends Inheritree{
      * Constructor.
      *
      * @param displayChar  character to display for this type of terrain
-     * @param growthStages
+     * @param growthStages a list containing all of the stages that the tree will go through within its lifecycle
      */
-    public InheritreeSprout(char displayChar, List<InheritreeGrowthStages> growthStages) {
+    public InheritreeSprout(char displayChar, List<InheritreeGrowthStage> growthStages) {
         super(displayChar, growthStages);
     }
 
@@ -24,15 +29,19 @@ public class InheritreeSprout extends Inheritree{
      * Default Constructor
      */
     public InheritreeSprout(){
-        super(',', new ArrayList<InheritreeGrowthStages>());
-        List<InheritreeGrowthStages> defaultGrowthStages = new ArrayList<InheritreeGrowthStages>();
-        defaultGrowthStages.add(InheritreeGrowthStages.SAPLING);
-        defaultGrowthStages.add(InheritreeGrowthStages.YOUNG);
-        defaultGrowthStages.add(InheritreeGrowthStages.MATURE);
+        super(',', new ArrayList<InheritreeGrowthStage>());
+        List<InheritreeGrowthStage> defaultGrowthStages = new ArrayList<InheritreeGrowthStage>();
+        defaultGrowthStages.add(InheritreeGrowthStage.SAPLING);
+        defaultGrowthStages.add(InheritreeGrowthStage.YOUNG);
+        defaultGrowthStages.add(InheritreeGrowthStage.MATURE);
         super.setGrowthStages(defaultGrowthStages);
     }
 
-    public InheritreeSprout(List<InheritreeGrowthStages> growthStages) {
+    /**
+     * Modifiable Constructor
+     * @param growthStages a list containing all of the stages that the tree will go through within its lifecycle
+     */
+    public InheritreeSprout(List<InheritreeGrowthStage> growthStages) {
         super(',', growthStages);
     }
 
@@ -46,7 +55,7 @@ public class InheritreeSprout extends Inheritree{
         super.tick(location);
         if (super.getAge() == evolutionAge) {
             if (!super.getGrowthStages().isEmpty()) {
-                InheritreeGrowthStages nextEvolution = super.getGrowthStages().get(0);
+                InheritreeGrowthStage nextEvolution = super.getGrowthStages().get(0);
                 super.evolveTree(nextEvolution, location);
             }
         }

@@ -24,24 +24,24 @@ public class InheritreeSapling extends Inheritree{
      */
 
     public InheritreeSapling() {
-        super('t', new SmallFruit(), new ArrayList<InheritreeGrowthStages>());
+        super('t', new SmallFruit(), new ArrayList<InheritreeGrowthStage>());
     }
 
-    public InheritreeSapling(List<InheritreeGrowthStages> growthStages) {
+    /**
+     * Constructor
+     * @param growthStages a list containing all of the stages that the tree will go through within its lifecycle
+     */
+    public InheritreeSapling(List<InheritreeGrowthStage> growthStages) {
         super('t', new SmallFruit(), growthStages);
     }
     /**
      * Modifiable Constructor
      * @param DisplayChar display character to be shown on the map
      * @param dropableItem the Item that is dropped by the inheritree
+     * @param growthStages a list containing all of the stages that the tree will go through within its lifecycle
      */
-    public InheritreeSapling(char DisplayChar, Item dropableItem, List<InheritreeGrowthStages> growthStages) {
+    public InheritreeSapling(char DisplayChar, Item dropableItem, List<InheritreeGrowthStage> growthStages) {
         super(DisplayChar, dropableItem, growthStages);
-    }
-
-    public InheritreeSapling(int fullyGrownAge){
-        super('t', new SmallFruit(),  new ArrayList<InheritreeGrowthStages>());
-        this.evolutionAge = fullyGrownAge;
     }
 
     /**
@@ -57,7 +57,7 @@ public class InheritreeSapling extends Inheritree{
         if (super.getAge() == evolutionAge) {
             System.out.println(super.getGrowthStages());
             if (!super.getGrowthStages().isEmpty()) {
-                InheritreeGrowthStages nextEvolution = super.getGrowthStages().get(0);
+                InheritreeGrowthStage nextEvolution = super.getGrowthStages().get(0);
                 super.evolveTree(nextEvolution, location);
             }
         }
