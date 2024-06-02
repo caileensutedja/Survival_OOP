@@ -82,6 +82,17 @@ public class JarOfPickles extends Food implements PurchasableItem
      */
     @Override
     public boolean attemptPurchase(Actor target) {
+        target.deductBalance(PRICE);
+        target.addItemToInventory(this);
+        return true;
+    }
+    /**
+     * Adds the credit to the actor
+     * @param target - actor preforming the action
+     * @return boolean represent whether it was successful or not
+     */
+    @Override
+    public boolean attemptSell (Actor target){
         target.addBalance(PRICE);
         target.removeItemFromInventory(this);
         return true;
