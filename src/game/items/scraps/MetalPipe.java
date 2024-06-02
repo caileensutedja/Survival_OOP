@@ -25,6 +25,7 @@ public class MetalPipe extends WeaponItem implements PurchasableItem
     public MetalPipe() {
         super("Metal Pipe", '!', 1, "with metal pipe hits", 20);
         this.addCapability(Status.ATTACK_ENEMY);
+        this.addCapability(Status.SELLABLE_ITEM);
     }
 
     /***
