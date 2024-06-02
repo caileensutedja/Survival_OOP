@@ -4,6 +4,9 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
 import game.items.foods.SmallFruit;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Sapling State of the Inheritree
  *
@@ -14,23 +17,31 @@ import game.items.foods.SmallFruit;
 public class InheritreeSapling extends Inheritree{
     private final int spawnOdds = 30;
     private final char displayCharacter = 't';
-    private final int fullyGrownAge = 5;
+    private int evolutionAge = 5;
 
     /**
      * Default Constructor
      */
 
     public InheritreeSapling() {
-        super('t', new SmallFruit());
+        super('t', new SmallFruit(), new ArrayList<InheritreeGrowthStages>());
+    }
+
+    public InheritreeSapling(List<InheritreeGrowthStages> growthStages) {
+        super('t', new SmallFruit(), growthStages);
     }
     /**
      * Modifiable Constructor
      * @param DisplayChar display character to be shown on the map
      * @param dropableItem the Item that is dropped by the inheritree
      */
+    public InheritreeSapling(char DisplayChar, Item dropableItem, List<InheritreeGrowthStages> growthStages) {
+        super(DisplayChar, dropableItem, growthStages);
+    }
 
-    public InheritreeSapling(char DisplayChar, Item dropableItem) {
-        super(DisplayChar, dropableItem);
+    public InheritreeSapling(int fullyGrownAge){
+        super('t', new SmallFruit(),  new ArrayList<InheritreeGrowthStages>());
+        this.evolutionAge = fullyGrownAge;
     }
 
     /**
@@ -43,7 +54,7 @@ public class InheritreeSapling extends Inheritree{
     public void tick(Location location) {
         super.tick(location);
         spawnSurroundingItems(location, spawnOdds, dropableItem);
-        if (super.getAge() == fullyGrownAge) {
+        if (super.getAge() == evolutionAge) {
             inheritreeGrow(location);
         }
 

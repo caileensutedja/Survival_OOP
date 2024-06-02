@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static game.spawners.Spawnable.random;
@@ -18,6 +19,7 @@ public abstract class Inheritree extends Ground{
 
     protected int age = 0;
     protected Item dropableItem;
+    protected List<InheritreeGrowthStages> growthStages;
 
     /**
      * Constructor.
@@ -25,9 +27,10 @@ public abstract class Inheritree extends Ground{
      * @param displayChar character to display for this type of terrain
      * @param dropableItem the Item that the tree is able to drop onto the ground
      */
-    public Inheritree(char displayChar, Item dropableItem) {
+    public Inheritree(char displayChar, Item dropableItem, List<InheritreeGrowthStages> growthStages) {
         super(displayChar);
         this.dropableItem = dropableItem;
+        this.growthStages = growthStages;
     }
 
     /**
@@ -63,6 +66,10 @@ public abstract class Inheritree extends Ground{
      */
     public int getAge() {
         return age;
+    }
+
+    public List<InheritreeGrowthStages> getGrowthStages() {
+        return growthStages;
     }
 
 }

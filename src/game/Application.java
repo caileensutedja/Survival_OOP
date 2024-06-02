@@ -1,5 +1,6 @@
 package game;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -10,6 +11,9 @@ import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
 import game.grounds.*;
 import game.grounds.computer.ComputerTerminal;
+import game.grounds.trees.Inheritree;
+import game.grounds.trees.InheritreeGrowthStages;
+import game.grounds.trees.InheritreeMature;
 import game.printables.Theseus;
 import game.items.foods.JarOfPickles;
 import game.items.scraps.LargeBolt;
@@ -116,7 +120,9 @@ public class Application {
         Item sheet = new MetalSheet();
         polymorphinaMap.at(8,9).addItem(sheet);
 
-        polymorphinaMap.at(3,4).setGround(new InheritreeSapling());
+        List<InheritreeGrowthStages> growthStages = new ArrayList<>();
+        growthStages.add(InheritreeGrowthStages.MATURE);
+        polymorphinaMap.at(3,4).setGround(new InheritreeSapling(growthStages));
         polymorphinaMap.at(24,12).setGround(new Crater(new HuntsmanSpiderSpawner()));
 
         Item metalpipe = new MetalPipe();
