@@ -5,5 +5,7 @@ import game.actors.Player;
 
 public interface MonologueCapable
 {
+    String getMonologue(Actor actor);
 
+    String getItemName();
 }
