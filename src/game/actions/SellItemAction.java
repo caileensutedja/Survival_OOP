@@ -31,12 +31,15 @@ public class SellItemAction extends Action
      * @return A string describing the action's outcome, indicating that the item was sold
      * and the sale price added to the actor's balance.
      */
-    @Override
     public String execute(Actor actor, GameMap map) {
-        int salePrice = item.getPrice();
-        actor.addBalance(salePrice);
-        actor.removeItemFromInventory((Item) item);
-        return actor + " sold " + item.getItemName() + " for " + salePrice+ " credits.";
+        if (item.attemptSell(actor)) {
+            int salePrice = item.getPrice();
+            actor.addBalance(salePrice);
+            actor.removeItemFromInventory((Item) item);
+            return actor + " sold " + item.getItemName() + " for " + salePrice + " credits.";
+        } else {
+            return actor + " failed to sell " + item.getItemName() + ".";
+        }
     }
     /**
      * Menu description
