@@ -106,8 +106,6 @@ public class Application {
         world.addGameMap(connascenceMap);
         world.addGameMap(staticFactoryMap);
 
-
-
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, polymorphinaMap.at(15, 6));
 
@@ -155,7 +153,7 @@ public class Application {
 
         //Req 2 A3
         HumanoidFigure humanoid = new HumanoidFigure();
-        polymorphinaMap.at(16, 6).addActor(humanoid);
+        staticFactoryMap.at(3, 5).addActor(humanoid);
 
 
         world.run();
