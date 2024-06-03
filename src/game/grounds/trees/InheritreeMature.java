@@ -4,6 +4,9 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
 import game.items.foods.LargeFruit;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Mature State of the Inheritree
  *
@@ -11,7 +14,7 @@ import game.items.foods.LargeFruit;
  * @author kylepatocs
  */
 
-public class InheritreeMature extends Inheritree{
+public class InheritreeMature extends Inheritree implements ItemSpawnable{
     private final int spawnOdds = 20;
     private final char displayCharacter = 'T';
 
@@ -20,17 +23,18 @@ public class InheritreeMature extends Inheritree{
      *
      */
     public InheritreeMature() {
-        super('T', new LargeFruit());
+        super('T', new LargeFruit(), new ArrayList<InheritreeGrowthStage>());
     }
 
     /**
      * Modifiable Constructor
-     * @param DisplayChar display character to be shown on the map
+     * @param displayChar display character to be shown on the map
      * @param dropableItem the Item that is dropped by the inheritree
+     * @param growthStages a list containing all of the stages that the tree will go through within its lifecycle
      */
 
-    public InheritreeMature(char DisplayChar, Item dropableItem) {
-        super(DisplayChar, dropableItem);
+    public InheritreeMature(char displayChar, Item dropableItem, List<InheritreeGrowthStage> growthStages) {
+        super(displayChar, dropableItem, growthStages);
     }
 
     /**
