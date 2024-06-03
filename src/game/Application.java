@@ -120,6 +120,8 @@ public class Application {
         polymorphinaMap.at(3,4).setGround(new InheritreeSprout());
         polymorphinaMap.at(24,12).setGround(new Crater(new HuntsmanSpiderSpawner()));
 
+        connascenceMap.at(3,4).setGround(new InheritreeSprout());
+
         Item metalpipe = new MetalPipe();
         polymorphinaMap.at(16,10).addItem(metalpipe);
 
