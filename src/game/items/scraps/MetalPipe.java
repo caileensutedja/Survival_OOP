@@ -99,5 +99,9 @@ public class MetalPipe extends WeaponItem implements PurchasableItem
     @Override
     public void setBackOriginalPrice() {
     }
+    @Override
+    public void removeItemFromInventory(Actor actor) {
+        actor.removeItemFromInventory(this);
+    }
 
 }

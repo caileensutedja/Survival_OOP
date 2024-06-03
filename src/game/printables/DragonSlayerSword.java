@@ -110,4 +110,8 @@ public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
     public void setBackOriginalPrice() {
         this.price = ORIGINAL_PRICE;
     }
+    @Override
+    public void removeItemFromInventory(Actor actor) {
+        actor.removeItemFromInventory(this);
+    }
 }

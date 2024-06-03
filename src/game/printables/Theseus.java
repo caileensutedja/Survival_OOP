@@ -98,4 +98,8 @@ public class Theseus extends Item implements PurchasableItem {
         actions.add(new TeleportAction(this));
         return actions;
     }
+    @Override
+    public void removeItemFromInventory(Actor actor) {
+        actor.removeItemFromInventory(this);
+    }
 }

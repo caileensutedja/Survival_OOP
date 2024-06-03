@@ -89,4 +89,9 @@ public class LargeBolt extends Scrap implements PurchasableItem
     @Override
     public void setBackOriginalPrice() {
     }
+
+    @Override
+    public void removeItemFromInventory(Actor actor) {
+        actor.removeItemFromInventory(this);
+    }
 }

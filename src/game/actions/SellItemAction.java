@@ -35,7 +35,7 @@ public class SellItemAction extends Action
         if (item.attemptSell(actor, map)) {
             int salePrice = item.getPrice();
             actor.addBalance(salePrice);
-            actor.removeItemFromInventory((Item) item);
+            item.removeItemFromInventory(actor);
             return actor + " sold " + item.getItemName() + " for " + salePrice + " credits.";
         } else {
             return actor + " failed to sell " + item.getItemName() + ".";

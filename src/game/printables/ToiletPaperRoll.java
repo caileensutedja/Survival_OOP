@@ -131,5 +131,9 @@ public class ToiletPaperRoll extends Item implements PurchasableItem
     public void setBackOriginalPrice() {
         this.price = ORIGINAL_PRICE;
     }
+    @Override
+    public void removeItemFromInventory(Actor actor) {
+        actor.removeItemFromInventory(this);
+    }
 }
 

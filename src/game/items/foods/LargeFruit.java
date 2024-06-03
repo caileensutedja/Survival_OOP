@@ -90,4 +90,8 @@ public class LargeFruit extends Food implements PurchasableItem
     @Override
     public void setBackOriginalPrice() {
     }
+    @Override
+    public void removeItemFromInventory(Actor actor) {
+        actor.removeItemFromInventory(this);
+    }
 }

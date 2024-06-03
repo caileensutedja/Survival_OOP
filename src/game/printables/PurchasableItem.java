@@ -51,4 +51,6 @@ public interface PurchasableItem {
      * Setter to set back to the default price of item
      */
     void setBackOriginalPrice();
+
+    void removeItemFromInventory(Actor actor);
 }
