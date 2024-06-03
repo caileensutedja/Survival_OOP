@@ -52,5 +52,9 @@ public interface PurchasableItem {
      */
     void setBackOriginalPrice();
 
+    /**
+     * Method to remove the items itself from the inventory.
+     * @param actor The actor.
+     */
     void removeItemFromInventory(Actor actor);
 }
