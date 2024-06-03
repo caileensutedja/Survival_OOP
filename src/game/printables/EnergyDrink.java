@@ -4,12 +4,15 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ConsumeItemAction;
 import game.actors.Status;
 
 /**
  * EnergyDrink class that extends Item and implements PurchasableItem
  * @author Kaihong Zheng
+ * Modified By:
+ * @author callistacleine
  */
 public class EnergyDrink extends Item implements PurchasableItem{
 
@@ -95,6 +98,17 @@ public class EnergyDrink extends Item implements PurchasableItem{
         target.addItemToInventory(new EnergyDrink());
         return true;
     }
+    /**
+     * Deducts the credit from the actor and output weather special conditions
+     * are being made to the prices.
+     * @param target - actor preforming the action
+     * @return boolean represent weather it was successful or not
+     */
+    @Override
+    public boolean attemptSell(Actor target, GameMap map) {
+        // This item cannot be sold under any circumstances.
+        return false;
+    }
 
     /**
      * Set a newPrice to the current item
@@ -137,5 +151,14 @@ public class EnergyDrink extends Item implements PurchasableItem{
     @Override
     public void setBackOriginalPrice() {
         this.price = ORIGINAL_PRICE;
+    }
+
+    /**
+     * Override method to remove the item from inventory.
+     * @param actor The actor.
+     */
+    @Override
+    public void removeItemFromInventory(Actor actor) {
+        actor.removeItemFromInventory(this);
     }
 }

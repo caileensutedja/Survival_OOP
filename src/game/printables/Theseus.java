@@ -3,6 +3,7 @@ package game.printables;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.TeleportAction;
 
@@ -10,6 +11,8 @@ import game.actions.TeleportAction;
  * Theseus that extends item and implments PurchasbleItem
  * this item has the ability to teleport to random position within the
  * map when it is placed down on the floor where actor is standning
+ * Modified By:
+ * @author callistacleine
  */
 public class Theseus extends Item implements PurchasableItem {
 
@@ -38,6 +41,17 @@ public class Theseus extends Item implements PurchasableItem {
         target.deductBalance(this.getPrice());
         target.addItemToInventory(new Theseus());
         return true;
+    }
+    /**
+     * Deducts the credit from the actor and output weather special conditions
+     * are being made to the prices.
+     * @param target - actor preforming the action
+     * @return boolean represent weather it was successful or not
+     */
+    @Override
+    public boolean attemptSell(Actor target, GameMap map) {
+        // This item cannot be sold under any circumstances.
+        return false;
     }
 
     /**
@@ -83,5 +97,9 @@ public class Theseus extends Item implements PurchasableItem {
         ActionList actions = new ActionList();
         actions.add(new TeleportAction(this));
         return actions;
+    }
+    @Override
+    public void removeItemFromInventory(Actor actor) {
+        actor.removeItemFromInventory(this);
     }
 }

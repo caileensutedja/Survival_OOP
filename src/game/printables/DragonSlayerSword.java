@@ -1,11 +1,14 @@
 package game.printables;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
 import game.actors.Status;
 
 /**
  * DragonSlayerSword concrete class that inherits WeaponItem and implements PurchasableItem
  * @author Kaihong Zheng
+ * Modified By:
+ * @author callistacleine
  */
 public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
     public static final String NAME = "Dragon Slayer Sword";
@@ -61,6 +64,17 @@ public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
         target.addItemToInventory(new DragonSlayerSword());
         return true;
     }
+    /**
+     * Deducts the credit from the actor and output weather special conditions
+     * are being made to the prices.
+     * @param target - actor preforming the action
+     * @return boolean represent weather it was successful or not
+     */
+    @Override
+    public boolean attemptSell(Actor target, GameMap map) {
+        // This item cannot be sold under any circumstances.
+        return false;
+    }
 
     /**
      * Getter for name of the item
@@ -95,5 +109,9 @@ public class DragonSlayerSword extends WeaponItem implements PurchasableItem{
     @Override
     public void setBackOriginalPrice() {
         this.price = ORIGINAL_PRICE;
+    }
+    @Override
+    public void removeItemFromInventory(Actor actor) {
+        actor.removeItemFromInventory(this);
     }
 }

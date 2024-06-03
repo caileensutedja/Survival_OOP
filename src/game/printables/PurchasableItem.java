@@ -1,6 +1,8 @@
 package game.printables;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
+
 import java.util.Random;
 
 
@@ -19,6 +21,13 @@ public interface PurchasableItem {
      * @return boolean represent weather it was successful or not
      */
     boolean attemptPurchase(Actor target);
+
+    /**
+     * Adds the credit to the actor or to announce if the actor dies.
+     * @param target - actor preforming the action
+     * @return boolean represent whether it was successful or not
+     */
+    boolean attemptSell(Actor target, GameMap map);
 
     /**
      * Getter for name of the item
@@ -42,4 +51,10 @@ public interface PurchasableItem {
      * Setter to set back to the default price of item
      */
     void setBackOriginalPrice();
+
+    /**
+     * Method to remove the items itself from the inventory.
+     * @param actor The actor.
+     */
+    void removeItemFromInventory(Actor actor);
 }

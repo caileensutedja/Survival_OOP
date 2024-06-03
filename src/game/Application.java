@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.World;
+import game.actors.HumanoidFigure;
 import game.actors.Player;
 import game.grounds.*;
 import game.grounds.computer.ComputerTerminal;
@@ -44,21 +45,21 @@ public class Application {
                 new Wall(), new Floor(), new Puddle());
 
         List<String> polymorphia = Arrays.asList(
-                        "...~~~~.........~~~...........",
-                        "...~~~~.......................",
-                        "...~~~........................",
-                        "..............................",
-                        ".............#####............",
-                        ".............#___#...........~",
-                        ".............#___#..........~~",
-                        ".............##_##.........~~~",
-                        ".................~~........~~~",
-                        "................~~~~.......~~~",
-                        ".............~~~~~~~........~~",
-                        "......~.....~~~~~~~~.........~",
-                        ".....~~~...~~~~~~~~~..........",
-                        ".....~~~~~~~~~~~~~~~~........~",
-                        ".....~~~~~~~~~~~~~~~~~~~....~~");
+                "...~~~~.........~~~...........",
+                "...~~~~.......................",
+                "...~~~........................",
+                "..............................",
+                ".............#####............",
+                ".............#___#...........~",
+                ".............#___#..........~~",
+                ".............##_##.........~~~",
+                ".................~~........~~~",
+                "................~~~~.......~~~",
+                ".............~~~~~~~........~~",
+                "......~.....~~~~~~~~.........~",
+                ".....~~~...~~~~~~~~~..........",
+                ".....~~~~~~~~~~~~~~~~........~",
+                ".....~~~~~~~~~~~~~~~~~~~....~~");
 
         List<String> connascence = Arrays.asList(
                 "..........................~~~~",
@@ -106,8 +107,6 @@ public class Application {
         world.addGameMap(connascenceMap);
         world.addGameMap(staticFactoryMap);
 
-
-
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, polymorphinaMap.at(15, 6));
 
@@ -154,6 +153,10 @@ public class Application {
         //Add computer terminal to new maps
         connascenceMap.at(14,6).setGround(computerTerminal);
         staticFactoryMap.at(2,3).setGround(computerTerminal);
+
+        //Req 2 A3
+        HumanoidFigure humanoid = new HumanoidFigure();
+        staticFactoryMap.at(3, 5).addActor(humanoid);
 
 
         world.run();
