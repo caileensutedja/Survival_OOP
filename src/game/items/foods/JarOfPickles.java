@@ -94,7 +94,7 @@ public class JarOfPickles extends Food implements PurchasableItem
      */
     @Override
     public boolean attemptSell (Actor target,  GameMap map){
-        target.removeItemFromInventory(this);
+        //target.removeItemFromInventory(this);
         return true;
     }
     /**

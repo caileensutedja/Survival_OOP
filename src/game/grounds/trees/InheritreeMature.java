@@ -45,7 +45,7 @@ public class InheritreeMature extends Inheritree implements ItemSpawnable{
     @Override
     public void tick(Location location) {
         super.tick(location);
-        spawnSurroundingItems(location, spawnOdds, dropableItem);
+        spawnSurroundingItems(location, spawnOdds, new LargeFruit());
 
     }
 }

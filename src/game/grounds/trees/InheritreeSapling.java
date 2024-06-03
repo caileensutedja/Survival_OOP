@@ -53,7 +53,7 @@ public class InheritreeSapling extends Inheritree implements ItemSpawnable, Evol
     @Override
     public void tick(Location location) {
         super.tick(location);
-        spawnSurroundingItems(location, spawnOdds, dropableItem);
+        spawnSurroundingItems(location, spawnOdds, new SmallFruit());
         if (super.getAge() == evolutionAge) {
             super.setGrowthStages(evolveTree(growthStages, location));
             super.setAge(0);
