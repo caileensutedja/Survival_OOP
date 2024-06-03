@@ -55,6 +55,12 @@ public class AIDevice extends Item implements PurchasableItem, MonologueCapable
         return true;
     }
 
+    /**
+     * Deducts the credit from the actor and output weather special conditions
+     * are being made to the prices.
+     * @param target - actor preforming the action
+     * @return boolean represent weather it was successful or not
+     */
     @Override
     public boolean attemptSell(Actor target, GameMap map)
     {
