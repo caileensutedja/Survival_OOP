@@ -106,19 +106,20 @@ public class Application {
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, polymorphinaMap.at(15, 6));
 
-        Item bolt = new LargeBolt();
-        polymorphinaMap.at(8, 8).addItem(bolt);
+        polymorphinaMap.at(8, 8).addItem(new LargeBolt());
 
-        Item sheet = new MetalSheet();
-        polymorphinaMap.at(8,9).addItem(sheet);
+        polymorphinaMap.at(8,9).addItem(new MetalSheet());
 
         polymorphinaMap.at(3,4).setGround(new InheritreeSprout());
         polymorphinaMap.at(24,12).setGround(new Crater(new HuntsmanSpiderSpawner()));
 
         connascenceMap.at(3,4).setGround(new InheritreeSprout());
 
-        Item metalpipe = new MetalPipe();
-        polymorphinaMap.at(16,10).addItem(metalpipe);
+        polymorphinaMap.at(16,10).addItem(new MetalPipe());
+        polymorphinaMap.at(16,10).addItem(new MetalPipe());
+        polymorphinaMap.at(16,10).addItem(new JarOfPickles());
+        polymorphinaMap.at(15,9).addItem(new JarOfPickles());
+
 
         //Req2
         polymorphinaMap.at(16, 2).setGround(new Crater(new AlienBugSpawner(player)));
@@ -130,16 +131,12 @@ public class Application {
 
         //Req4
         ComputerTerminal computerTerminal = new ComputerTerminal();
-        PurchasableItem energyDrink = new EnergyDrink();
-        PurchasableItem dragonSlayerSword = new DragonSlayerSword();
-        PurchasableItem toiletPaperRoll = new ToiletPaperRoll();
         PurchasableItem theseus = new Theseus();
-        PurchasableItem astley = new AIDevice();
-        computerTerminal.addPrintable(energyDrink);
-        computerTerminal.addPrintable(dragonSlayerSword);
-        computerTerminal.addPrintable(toiletPaperRoll);
+        computerTerminal.addPrintable(new EnergyDrink());
+        computerTerminal.addPrintable(new DragonSlayerSword());
+        computerTerminal.addPrintable(new ToiletPaperRoll());
         computerTerminal.addPrintable(theseus);
-        computerTerminal.addPrintable(astley);
+        computerTerminal.addPrintable(new AIDevice());
         polymorphinaMap.at(14,6).setGround(computerTerminal);
         player.addBalance(1000);
 
