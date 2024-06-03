@@ -24,5 +24,7 @@ game.grounds.computer
 game.grounds.trees
 game.items.foods
 game.items.scraps
+game.maps
+game.monologues
 game.printables
 game.spawners
