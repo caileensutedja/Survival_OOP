@@ -3,6 +3,7 @@ package game.printables;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ListenAction;
 import game.monologues.MonologueAiDevice;
@@ -54,6 +55,13 @@ public class AIDevice extends Item implements PurchasableItem, MonologueCapable
         return true;
     }
 
+    @Override
+    public boolean attemptSell(Actor target, GameMap map)
+    {
+        // This item cannot be sold under any circumstances.
+        return false;
+    }
+
     /**
      * Override method to get the AIDevice name.
      * @return AIDevice name which is Astley
@@ -87,6 +95,12 @@ public class AIDevice extends Item implements PurchasableItem, MonologueCapable
     @Override
     public void setBackOriginalPrice() {
         this.price = PRICE;
+    }
+
+    @Override
+    public void removeItemFromInventory(Actor actor)
+    {
+        actor.removeItemFromInventory(this);
     }
 
     /**
